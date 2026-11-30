@@ -1,0 +1,218 @@
+{
+  "seed_0": {
+    "internal_test": {
+      "none": {
+        "auc": 0.99071882533421,
+        "sensitivity": 0.9846153846153847,
+        "specificity": 0.9230769230769231
+      },
+      "border": {
+        "auc": 0.9390532544378698,
+        "sensitivity": 1.0,
+        "specificity": 0.05128205128205128
+      },
+      "centre": {
+        "auc": 0.9504054350208196,
+        "sensitivity": 1.0,
+        "specificity": 0.2564102564102564
+      }
+    },
+    "external_test": {
+      "none": {
+        "auc": 0.6824670446007786,
+        "sensitivity": 0.731404958677686,
+        "specificity": 0.5537190082644629
+      },
+      "border": {
+        "auc": 0.6341438426336998,
+        "sensitivity": 0.987603305785124,
+        "specificity": 0.0743801652892562
+      },
+      "centre": {
+        "auc": 0.5908749402363227,
+        "sensitivity": 1.0,
+        "specificity": 0.0
+      }
+    }
+  },
+  "seed_1": {
+    "internal_test": {
+      "none": {
+        "auc": 0.9925925925925926,
+        "sensitivity": 0.9897435897435898,
+        "specificity": 0.9188034188034188
+      },
+      "border": {
+        "auc": 0.962382204689897,
+        "sensitivity": 1.0,
+        "specificity": 0.14102564102564102
+      },
+      "centre": {
+        "auc": 0.9405325443786983,
+        "sensitivity": 0.9461538461538461,
+        "specificity": 0.7094017094017094
+      }
+    },
+    "external_test": {
+      "none": {
+        "auc": 0.7049723379550578,
+        "sensitivity": 0.7933884297520661,
+        "specificity": 0.512396694214876
+      },
+      "border": {
+        "auc": 0.6401714363772967,
+        "sensitivity": 0.8966942148760331,
+        "specificity": 0.2190082644628099
+      },
+      "centre": {
+        "auc": 0.5734751724608975,
+        "sensitivity": 0.7933884297520661,
+        "specificity": 0.2892561983471074
+      }
+    }
+  },
+  "seed_2": {
+    "internal_test": {
+      "none": {
+        "auc": 0.9898312513697128,
+        "sensitivity": 0.9871794871794872,
+        "specificity": 0.9273504273504274
+      },
+      "border": {
+        "auc": 0.9148038571115494,
+        "sensitivity": 1.0,
+        "specificity": 0.12393162393162394
+      },
+      "centre": {
+        "auc": 0.9438417707648477,
+        "sensitivity": 0.9743589743589743,
+        "specificity": 0.6965811965811965
+      }
+    },
+    "external_test": {
+      "none": {
+        "auc": 0.6899460419370261,
+        "sensitivity": 0.6776859504132231,
+        "specificity": 0.5909090909090909
+      },
+      "border": {
+        "auc": 0.6701045010586708,
+        "sensitivity": 0.8305785123966942,
+        "specificity": 0.34710743801652894
+      },
+      "centre": {
+        "auc": 0.6300799125742778,
+        "sensitivity": 0.9008264462809917,
+        "specificity": 0.18181818181818182
+      }
+    }
+  },
+  "seed_3": {
+    "internal_test": {
+      "none": {
+        "auc": 0.9903353057199211,
+        "sensitivity": 0.9871794871794872,
+        "specificity": 0.8846153846153846
+      },
+      "border": {
+        "auc": 0.9207538899846592,
+        "sensitivity": 1.0,
+        "specificity": 0.14102564102564102
+      },
+      "centre": {
+        "auc": 0.9233946964716195,
+        "sensitivity": 0.9358974358974359,
+        "specificity": 0.6623931623931624
+      }
+    },
+    "external_test": {
+      "none": {
+        "auc": 0.6928659244587119,
+        "sensitivity": 0.7727272727272727,
+        "specificity": 0.5082644628099173
+      },
+      "border": {
+        "auc": 0.6606106140290964,
+        "sensitivity": 0.8801652892561983,
+        "specificity": 0.2809917355371901
+      },
+      "centre": {
+        "auc": 0.6028447510415955,
+        "sensitivity": 0.9256198347107438,
+        "specificity": 0.128099173553719
+      }
+    }
+  },
+  "seed_4": {
+    "internal_test": {
+      "none": {
+        "auc": 0.9903791365329826,
+        "sensitivity": 0.9846153846153847,
+        "specificity": 0.9230769230769231
+      },
+      "border": {
+        "auc": 0.9313719044488274,
+        "sensitivity": 1.0,
+        "specificity": 0.038461538461538464
+      },
+      "centre": {
+        "auc": 0.9099934253780407,
+        "sensitivity": 0.9974358974358974,
+        "specificity": 0.24786324786324787
+      }
+    },
+    "external_test": {
+      "none": {
+        "auc": 0.6993374769482958,
+        "sensitivity": 0.7066115702479339,
+        "specificity": 0.6033057851239669
+      },
+      "border": {
+        "auc": 0.6782152858411311,
+        "sensitivity": 0.8925619834710744,
+        "specificity": 0.2644628099173554
+      },
+      "centre": {
+        "auc": 0.6213544156819889,
+        "sensitivity": 1.0,
+        "specificity": 0.004132231404958678
+      }
+    }
+  },
+  "ensemble": {
+    "internal_test": {
+      "none": {
+        "auc": 0.9920337497260575,
+        "sensitivity": 0.9794871794871794,
+        "specificity": 0.9401709401709402
+      },
+      "border": {
+        "auc": 0.9638286215209292,
+        "sensitivity": 1.0,
+        "specificity": 0.11965811965811966
+      },
+      "centre": {
+        "auc": 0.9536927460004383,
+        "sensitivity": 0.9666666666666667,
+        "specificity": 0.6837606837606838
+      }
+    },
+    "external_test": {
+      "none": {
+        "auc": 0.7036916877262483,
+        "sensitivity": 0.6983471074380165,
+        "specificity": 0.6115702479338843
+      },
+      "border": {
+        "auc": 0.6756198347107438,
+        "sensitivity": 0.8760330578512396,
+        "specificity": 0.30578512396694213
+      },
+      "centre": {
+        "auc": 0.6091626255037226,
+        "sensitivity": 0.9545454545454546,
+        "specificity": 0.06198347107438017
+      }
+    }
+  }
+}

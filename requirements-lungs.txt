@@ -1,0 +1,2 @@
+# Extra packages for the lungs-only experiment (src/masks.py)
+torchxrayvision==1.5.7

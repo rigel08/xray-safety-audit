@@ -1,0 +1,93 @@
+{
+  "sets": {
+    "internal_train": {
+      "images": 4708,
+      "failed": 558,
+      "failed_fraction": 0.11852166525063722,
+      "by_class": {
+        "negative": {
+          "images": 1214,
+          "failed": 2,
+          "failed_fraction": 0.0016474464579901153,
+          "median_lung_area": 0.377227783203125,
+          "median_box_side": 1.0
+        },
+        "pneumonia": {
+          "images": 3494,
+          "failed": 556,
+          "failed_fraction": 0.159129937034917,
+          "median_lung_area": 0.33233642578125,
+          "median_box_side": 1.0
+        }
+      }
+    },
+    "internal_val": {
+      "images": 524,
+      "failed": 58,
+      "failed_fraction": 0.11068702290076336,
+      "by_class": {
+        "negative": {
+          "images": 135,
+          "failed": 0,
+          "failed_fraction": 0.0,
+          "median_lung_area": 0.37603759765625,
+          "median_box_side": 1.0
+        },
+        "pneumonia": {
+          "images": 389,
+          "failed": 58,
+          "failed_fraction": 0.14910025706940874,
+          "median_lung_area": 0.33843994140625,
+          "median_box_side": 1.0
+        }
+      }
+    },
+    "internal_test": {
+      "images": 624,
+      "failed": 52,
+      "failed_fraction": 0.08333333333333333,
+      "by_class": {
+        "negative": {
+          "images": 234,
+          "failed": 1,
+          "failed_fraction": 0.004273504273504274,
+          "median_lung_area": 0.4224853515625,
+          "median_box_side": 1.0
+        },
+        "pneumonia": {
+          "images": 390,
+          "failed": 51,
+          "failed_fraction": 0.13076923076923078,
+          "median_lung_area": 0.338775634765625,
+          "median_box_side": 1.0
+        }
+      }
+    },
+    "external_test": {
+      "images": 484,
+      "failed": 13,
+      "failed_fraction": 0.026859504132231406,
+      "by_class": {
+        "negative": {
+          "images": 242,
+          "failed": 4,
+          "failed_fraction": 0.01652892561983471,
+          "median_lung_area": 0.31719970703125,
+          "median_box_side": 0.8250000000000001
+        },
+        "pneumonia": {
+          "images": 242,
+          "failed": 9,
+          "failed_fraction": 0.0371900826446281,
+          "median_lung_area": 0.27044677734375,
+          "median_box_side": 0.7992187500000001
+        }
+      }
+    }
+  },
+  "fallback_box": [
+    0.0,
+    0.0,
+    1.0
+  ]
+}

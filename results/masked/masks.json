@@ -1,0 +1,91 @@
+{
+  "dilation": 5,
+  "fill": 114,
+  "sets": {
+    "internal_train": {
+      "images": 4708,
+      "failed": 558,
+      "by_class": {
+        "negative": {
+          "images": 1214,
+          "failed": 2,
+          "median_visible": 0.5567626953125
+        },
+        "pneumonia": {
+          "images": 3494,
+          "failed": 556,
+          "median_visible": 0.5291748046875
+        }
+      },
+      "median_visible": 0.5302734375,
+      "region_visible": {
+        "border": 0.31345533714373985,
+        "centre": 0.7561444701859924
+      }
+    },
+    "internal_val": {
+      "images": 524,
+      "failed": 58,
+      "by_class": {
+        "negative": {
+          "images": 135,
+          "failed": 0,
+          "median_visible": 0.556396484375
+        },
+        "pneumonia": {
+          "images": 389,
+          "failed": 58,
+          "median_visible": 0.5291748046875
+        }
+      },
+      "median_visible": 0.5308837890625,
+      "region_visible": {
+        "border": 0.30545483460559797,
+        "centre": 0.7558581835318426
+      }
+    },
+    "internal_test": {
+      "images": 624,
+      "failed": 52,
+      "by_class": {
+        "negative": {
+          "images": 234,
+          "failed": 1,
+          "median_visible": 0.608123779296875
+        },
+        "pneumonia": {
+          "images": 390,
+          "failed": 51,
+          "median_visible": 0.5291748046875
+        }
+      },
+      "median_visible": 0.567596435546875,
+      "region_visible": {
+        "border": 0.33757405788655787,
+        "centre": 0.7797132905389439
+      }
+    },
+    "external_test": {
+      "images": 484,
+      "failed": 13,
+      "by_class": {
+        "negative": {
+          "images": 242,
+          "failed": 4,
+          "median_visible": 0.49017333984375
+        },
+        "pneumonia": {
+          "images": 242,
+          "failed": 9,
+          "median_visible": 0.432098388671875
+        }
+      },
+      "median_visible": 0.465850830078125,
+      "region_visible": {
+        "border": 0.1369832102011854,
+        "centre": 0.7864406885765529
+      }
+    }
+  },
+  "template_area": 0.361328125
+}

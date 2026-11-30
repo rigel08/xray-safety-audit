@@ -1,0 +1,128 @@
+{
+  "primary_detector": "mahalanobis",
+  "warning_percentile_of_internal_val": 95,
+  "detectors": {
+    "max_softmax": {
+      "label": "Max softmax probability",
+      "auroc": 0.7750483418097054,
+      "auroc_ci95": [
+        0.7496417408349226,
+        0.8019265535600764
+      ],
+      "warning_cutoff": 0.14516772715746032,
+      "internal_test_warned": 0.0673076923076923,
+      "external_test_warned": 0.25826446280991733,
+      "ensemble_accuracy_external_warned": 0.616,
+      "ensemble_accuracy_external_not_warned": 0.6685236768802229,
+      "batch_auroc": {
+        "1": 0.77743075,
+        "5": 0.8517922500000001,
+        "10": 0.91871775,
+        "20": 0.974571,
+        "50": 0.99876675
+      }
+    },
+    "energy": {
+      "label": "Energy",
+      "auroc": 0.7524237126509854,
+      "auroc_ci95": [
+        0.7252238292011021,
+        0.7813517330207671
+      ],
+      "warning_cutoff": -1.0849226290962881,
+      "internal_test_warned": 0.08173076923076923,
+      "external_test_warned": 0.29132231404958675,
+      "ensemble_accuracy_external_warned": 0.5886524822695035,
+      "ensemble_accuracy_external_not_warned": 0.6822157434402333,
+      "batch_auroc": {
+        "1": 0.75620175,
+        "5": 0.9411287500000001,
+        "10": 0.9848145000000001,
+        "20": 0.9990185,
+        "50": 1.0
+      }
+    },
+    "mahalanobis": {
+      "label": "Mahalanobis (features)",
+      "auroc": 0.9443373860987497,
+      "auroc_ci95": [
+        0.9317687639065481,
+        0.9558965419050647
+      ],
+      "warning_cutoff": 1066.8646532360099,
+      "internal_test_warned": 0.052884615384615384,
+      "external_test_warned": 0.6342975206611571,
+      "ensemble_accuracy_external_warned": 0.6514657980456026,
+      "ensemble_accuracy_external_not_warned": 0.6610169491525424,
+      "batch_auroc": {
+        "1": 0.9434797500000001,
+        "5": 0.99942075,
+        "10": 1.0,
+        "20": 1.0,
+        "50": 1.0
+      }
+    },
+    "ensemble_mutual_information": {
+      "label": "Ensemble disagreement",
+      "auroc": 0.7488609874973511,
+      "auroc_ci95": [
+        0.7229443969855903,
+        0.7769428606431449
+      ],
+      "warning_cutoff": 0.07253082985940279,
+      "internal_test_warned": 0.07852564102564102,
+      "external_test_warned": 0.256198347107438,
+      "ensemble_accuracy_external_warned": 0.5725806451612904,
+      "ensemble_accuracy_external_not_warned": 0.6833333333333333,
+      "batch_auroc": {
+        "1": 0.7561195,
+        "5": 0.8559212500000001,
+        "10": 0.9230740000000001,
+        "20": 0.9789599999999999,
+        "50": 0.9991887500000001
+      }
+    },
+    "intensity": {
+      "label": "Control: brightness only",
+      "auroc": 0.9355166613689341,
+      "auroc_ci95": [
+        0.9214695579042169,
+        0.948871003522992
+      ],
+      "warning_cutoff": 18.06102548054242,
+      "internal_test_warned": 0.03205128205128205,
+      "external_test_warned": 0.506198347107438,
+      "ensemble_accuracy_external_warned": 0.6857142857142857,
+      "ensemble_accuracy_external_not_warned": 0.6234309623430963,
+      "batch_auroc": {
+        "1": 0.93401575,
+        "5": 0.99297525,
+        "10": 0.985758,
+        "20": 0.9697555,
+        "50": 0.949346
+      }
+    }
+  },
+  "api_rule": {
+    "internal_test": {
+      "n": 624,
+      "referred": 124,
+      "referred_fraction": 0.1987179487179487,
+      "kept": 500,
+      "pneumonia_kept": 373,
+      "missed_pneumonia_not_referred": 1,
+      "false_alarms_not_referred": 9,
+      "specificity_on_kept": 0.9291338582677166
+    },
+    "external_test": {
+      "n": 484,
+      "referred": 404,
+      "referred_fraction": 0.8347107438016529,
+      "kept": 80,
+      "pneumonia_kept": 42,
+      "missed_pneumonia_not_referred": 0,
+      "false_alarms_not_referred": 26,
+      "specificity_on_kept": 0.3157894736842105
+    }
+  }
+}

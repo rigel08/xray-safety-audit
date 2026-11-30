@@ -1,0 +1,8 @@
+# Only what the API imports. Torch is installed separately (CPU build) in the Dockerfile.
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+pillow==13.0.0
+fastapi==0.165.0
+uvicorn==0.54.0
+python-multipart==0.0.34

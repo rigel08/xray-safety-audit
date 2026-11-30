@@ -1,0 +1,296 @@
+=== data  06:13
+{
+  "external_label_column": 6,
+  "external_label_names": [
+    "atelectasis",
+    "cardiomegaly",
+    "effusion",
+    "infiltration",
+    "mass",
+    "nodule",
+    "pneumonia",
+    "pneumothorax",
+    "consolidation",
+    "edema",
+    "emphysema",
+    "fibrosis",
+    "pleural",
+    "hernia"
+  ],
+  "internal": {
+    "train": {
+      "images": 4708,
+      "pneumonia": 3494,
+      "normal": 1214
+    },
+    "val": {
+      "images": 524,
+      "pneumonia": 389,
+      "normal": 135
+    },
+    "test": {
+      "images": 624,
+      "pneumonia": 390,
+      "normal": 234
+    }
+  },
+  "external": {
+    "pool": {
+      "chestmnist_split": "train",
+      "images_in_split": 78468,
+      "pneumonia_positive_in_split": 978,
+      "no_finding_in_split": 42405,
+      "selected_pneumonia": 978,
+      "selected_no_finding": 978,
+      "pneumonia_with_no_other_finding": 210,
+      "co_findings_among_pneumonia": {
+        "atelectasis": 188,
+        "cardiomegaly": 21,
+        "effusion": 195,
+        "infiltration": 414,
+        "mass": 42,
+        "nodule": 41,
+        "pneumothorax": 23,
+        "consolidation": 86,
+        "edema": 246,
+        "emphysema": 16,
+        "fibrosis": 10,
+        "pleural": 34,
+        "hernia": 2
+      }
+    },
+    "test": {
+      "chestmnist_split": "test",
+      "images_in_split": 22433,
+      "pneumonia_positive_in_split": 242,
+      "no_finding_in_split": 11928,
+      "selected_pneumonia": 242,
+      "selected_no_finding": 242,
+      "pneumonia_with_no_other_finding": 59,
+      "co_findings_among_pneumonia": {
+        "atelectasis": 41,
+        "cardiomegaly": 7,
+        "effusion": 36,
+        "infiltration": 105,
+        "mass": 13,
+        "nodule": 13,
+        "pneumothorax": 11,
+        "consolidation": 15,
+        "edema": 47,
+        "emphysema": 2,
+        "fibrosis": 1,
+        "pleural": 4,
+        "hernia": 0
+      }
+    }
+  },
+  "chestmnist_all_splits": {
+    "images": 112120,
+    "pneumonia": 1353,
+    "prevalence": 0.01206742775597574
+  },
+  "exact_duplicate_images": {
+    "internal_train vs internal_val": 8,
+    "internal_train vs internal_test": 0,
+    "internal_val vs internal_test": 0,
+    "external_pool vs external_test": 0
+  },
+  "pixel_intensity": {
+    "internal_train": {
+      "mean": 145.7747301281562,
+      "std": 44.92427708563635
+    },
+    "internal_val": {
+      "mean": 145.07666015625,
+      "std": 45.07862731130076
+    },
+    "internal_test": {
+      "mean": 143.7458326877692,
+      "std": 45.26874522084058
+    },
+    "external_pool": {
+      "mean": 124.87702664178329,
+      "std": 62.93865244580705
+    },
+    "external_test": {
+      "mean": 124.12274686955223,
+      "std": 63.02290272779066
+    }
+  }
+}
+=== train  06:13
+=== train  06:14
+Device: mps
+seed 0 | epoch  1/10 | train loss 0.2296 | val loss 0.1866 | val AUC 0.9983 | 19s  <- best
+seed 0 | epoch  2/10 | train loss 0.1109 | val loss 0.2400 | val AUC 0.9978 | 17s
+seed 0 | epoch  3/10 | train loss 0.0990 | val loss 0.0977 | val AUC 0.9974 | 17s  <- best
+seed 0 | epoch  4/10 | train loss 0.0767 | val loss 0.1161 | val AUC 0.9974 | 17s
+seed 0 | epoch  5/10 | train loss 0.0716 | val loss 0.1637 | val AUC 0.9991 | 17s
+seed 0 | epoch  6/10 | train loss 0.0588 | val loss 0.0741 | val AUC 0.9986 | 17s  <- best
+seed 0 | epoch  7/10 | train loss 0.0495 | val loss 0.1208 | val AUC 0.9985 | 17s
+seed 0 | epoch  8/10 | train loss 0.0497 | val loss 0.0796 | val AUC 0.9985 | 17s
+seed 0 | epoch  9/10 | train loss 0.0683 | val loss 0.0681 | val AUC 0.9989 | 17s  <- best
+seed 0 | epoch 10/10 | train loss 0.0437 | val loss 0.0979 | val AUC 0.9979 | 17s
+seed 1 | epoch  1/10 | train loss 0.2367 | val loss 0.1972 | val AUC 0.9960 | 18s  <- best
+seed 1 | epoch  2/10 | train loss 0.1226 | val loss 0.0988 | val AUC 0.9978 | 18s  <- best
+seed 1 | epoch  3/10 | train loss 0.0934 | val loss 0.1130 | val AUC 0.9977 | 18s
+seed 1 | epoch  4/10 | train loss 0.0793 | val loss 0.1258 | val AUC 0.9980 | 18s
+seed 1 | epoch  5/10 | train loss 0.0650 | val loss 0.1066 | val AUC 0.9982 | 18s
+seed 1 | epoch  6/10 | train loss 0.0551 | val loss 0.0608 | val AUC 0.9980 | 18s  <- best
+seed 1 | epoch  7/10 | train loss 0.0456 | val loss 0.1468 | val AUC 0.9986 | 18s
+seed 1 | epoch  8/10 | train loss 0.0538 | val loss 0.1537 | val AUC 0.9987 | 18s
+seed 1 | epoch  9/10 | train loss 0.0361 | val loss 0.0943 | val AUC 0.9984 | 18s
+seed 1 | epoch 10/10 | train loss 0.0469 | val loss 0.1000 | val AUC 0.9986 | 18s
+seed 2 | epoch  1/10 | train loss 0.2203 | val loss 0.1833 | val AUC 0.9959 | 19s  <- best
+seed 2 | epoch  2/10 | train loss 0.1141 | val loss 0.1196 | val AUC 0.9976 | 20s  <- best
+seed 2 | epoch  3/10 | train loss 0.0957 | val loss 0.1126 | val AUC 0.9982 | 21s  <- best
+seed 2 | epoch  4/10 | train loss 0.0846 | val loss 0.1863 | val AUC 0.9986 | 20s
+seed 2 | epoch  5/10 | train loss 0.0700 | val loss 0.1621 | val AUC 0.9984 | 20s
+seed 2 | epoch  6/10 | train loss 0.0674 | val loss 0.1145 | val AUC 0.9992 | 19s
+seed 2 | epoch  7/10 | train loss 0.0681 | val loss 0.0993 | val AUC 0.9989 | 19s  <- best
+seed 2 | epoch  8/10 | train loss 0.0527 | val loss 0.3167 | val AUC 0.9982 | 19s
+seed 2 | epoch  9/10 | train loss 0.0551 | val loss 0.1515 | val AUC 0.9986 | 19s
+seed 2 | epoch 10/10 | train loss 0.0450 | val loss 0.0362 | val AUC 0.9992 | 19s  <- best
+seed 3 | epoch  1/10 | train loss 0.2152 | val loss 0.1011 | val AUC 0.9966 | 19s  <- best
+seed 3 | epoch  2/10 | train loss 0.1147 | val loss 0.1293 | val AUC 0.9972 | 19s
+seed 3 | epoch  3/10 | train loss 0.0891 | val loss 0.1202 | val AUC 0.9968 | 19s
+seed 3 | epoch  4/10 | train loss 0.0741 | val loss 0.1042 | val AUC 0.9978 | 19s
+seed 3 | epoch  5/10 | train loss 0.0648 | val loss 0.0693 | val AUC 0.9980 | 19s  <- best
+seed 3 | epoch  6/10 | train loss 0.0662 | val loss 0.1076 | val AUC 0.9973 | 19s
+seed 3 | epoch  7/10 | train loss 0.0459 | val loss 0.0696 | val AUC 0.9984 | 19s
+seed 3 | epoch  8/10 | train loss 0.0529 | val loss 0.0912 | val AUC 0.9974 | 19s
+seed 3 | epoch  9/10 | train loss 0.0438 | val loss 0.1688 | val AUC 0.9980 | 19s
+seed 3 | epoch 10/10 | train loss 0.0378 | val loss 0.1666 | val AUC 0.9978 | 19s
+seed 4 | epoch  1/10 | train loss 0.2467 | val loss 0.2042 | val AUC 0.9941 | 19s  <- best
+seed 4 | epoch  2/10 | train loss 0.1292 | val loss 0.0911 | val AUC 0.9974 | 19s  <- best
+seed 4 | epoch  3/10 | train loss 0.0811 | val loss 0.1020 | val AUC 0.9973 | 19s
+seed 4 | epoch  4/10 | train loss 0.0818 | val loss 0.0952 | val AUC 0.9983 | 19s
+seed 4 | epoch  5/10 | train loss 0.0656 | val loss 0.0891 | val AUC 0.9978 | 19s  <- best
+seed 4 | epoch  6/10 | train loss 0.0689 | val loss 0.1456 | val AUC 0.9980 | 19s
+seed 4 | epoch  7/10 | train loss 0.0596 | val loss 0.0762 | val AUC 0.9983 | 19s  <- best
+seed 4 | epoch  8/10 | train loss 0.0400 | val loss 0.1101 | val AUC 0.9985 | 19s
+seed 4 | epoch  9/10 | train loss 0.0450 | val loss 0.1043 | val AUC 0.9987 | 19s
+seed 4 | epoch 10/10 | train loss 0.0431 | val loss 0.0743 | val AUC 0.9985 | 19s  <- best
+=== predict  06:29
+member 0: done
+member 1: done
+member 2: done
+member 3: done
+member 4: done
+MC dropout on internal_val: done
+MC dropout on internal_test: done
+MC dropout on external_test: done
+Saved results/predictions/predictions.npz
+=== evaluate  06:30
+
+Single model (threshold p >= 0.7455)
+  internal_val   auc 0.999 [0.997, 1.000]  sensitivity 0.951 [0.928, 0.972]  specificity 1.000 [1.000, 1.000]
+  internal_test  auc 0.991 [0.984, 0.996]  sensitivity 0.985 [0.972, 0.995]  specificity 0.923 [0.889, 0.957]
+  external_test  auc 0.682 [0.635, 0.728]  sensitivity 0.731 [0.678, 0.785]  specificity 0.554 [0.492, 0.616]
+  temperature 1.265
+  internal_test  ece 0.046 -> 0.043  brier 0.038 -> 0.038  nll 0.172 -> 0.152
+  external_test  ece 0.267 -> 0.254  brier 0.305 -> 0.296  nll 1.686 -> 1.381
+
+5-model ensemble (threshold p >= 0.8341)
+  internal_val   auc 0.999 [0.998, 1.000]  sensitivity 0.951 [0.928, 0.972]  specificity 1.000 [1.000, 1.000]
+  internal_test  auc 0.992 [0.986, 0.997]  sensitivity 0.979 [0.964, 0.992]  specificity 0.940 [0.910, 0.970]
+  external_test  auc 0.704 [0.658, 0.747]  sensitivity 0.698 [0.640, 0.752]  specificity 0.612 [0.550, 0.674]
+  temperature 0.866
+  internal_test  ece 0.054 -> 0.054  brier 0.041 -> 0.041  nll 0.166 -> 0.179
+  external_test  ece 0.252 -> 0.260  brier 0.293 -> 0.299  nll 1.406 -> 1.585
+
+MC dropout (threshold p >= 0.7665)
+  internal_val   auc 0.999 [0.996, 1.000]  sensitivity 0.951 [0.928, 0.972]  specificity 1.000 [1.000, 1.000]
+  internal_test  auc 0.991 [0.985, 0.996]  sensitivity 0.982 [0.969, 0.995]  specificity 0.927 [0.893, 0.957]
+  external_test  auc 0.689 [0.644, 0.735]  sensitivity 0.719 [0.661, 0.773]  specificity 0.574 [0.512, 0.632]
+  temperature 0.818
+  internal_test  ece 0.052 -> 0.052  brier 0.041 -> 0.041  nll 0.154 -> 0.168
+  external_test  ece 0.251 -> 0.280  brier 0.292 -> 0.300  nll 1.278 -> 1.503
+=== uncertainty_eval  06:31
+
+Single model: entropy  (internal-vs-external AUROC 0.775)
+  internal_test: wrong 24, error AUROC 0.859 | 10% rule refers 13.1%, sens on kept 0.997, system sens 0.997 | referrals for target: {'kept_only': {'referred': 0, 'referred_fraction': 0.0, 'positives_kept': 390, 'sensitivity_on_kept': 0.9846153846153847}, 'system': {'referred': 0, 'referred_fraction': 0.0}}
+  external_test: wrong 173, error AUROC 0.560 | 10% rule refers 41.3%, sens on kept 0.927, system sens 0.955 | referrals for target: {'kept_only': {'referred': 226, 'referred_fraction': 0.4669421487603306, 'positives_kept': 136, 'sensitivity_on_kept': 0.9558823529411765}, 'system': {'referred': 195, 'referred_fraction': 0.40289256198347106}}
+
+Ensemble: entropy  (internal-vs-external AUROC 0.756)
+  internal_test: wrong 22, error AUROC 0.824 | 10% rule refers 15.5%, sens on kept 0.997, system sens 0.997 | referrals for target: {'kept_only': {'referred': 0, 'referred_fraction': 0.0, 'positives_kept': 390, 'sensitivity_on_kept': 0.9794871794871794}, 'system': {'referred': 0, 'referred_fraction': 0.0}}
+  external_test: wrong 167, error AUROC 0.561 | 10% rule refers 46.5%, sens on kept 0.966, system sens 0.979 | referrals for target: {'kept_only': {'referred': 194, 'referred_fraction': 0.40082644628099173, 'positives_kept': 157, 'sensitivity_on_kept': 0.9554140127388535}, 'system': {'referred': 154, 'referred_fraction': 0.3181818181818182}}
+
+Ensemble: disagreement (MI)  (internal-vs-external AUROC 0.749)
+  internal_test: wrong 22, error AUROC 0.820 | 10% rule refers 14.7%, sens on kept 0.997, system sens 0.997 | referrals for target: {'kept_only': {'referred': 0, 'referred_fraction': 0.0, 'positives_kept': 390, 'sensitivity_on_kept': 0.9794871794871794}, 'system': {'referred': 0, 'referred_fraction': 0.0}}
+  external_test: wrong 167, error AUROC 0.570 | 10% rule refers 43.8%, sens on kept 0.941, system sens 0.963 | referrals for target: {'kept_only': {'referred': 219, 'referred_fraction': 0.4524793388429752, 'positives_kept': 150, 'sensitivity_on_kept': 0.9533333333333334}, 'system': {'referred': 195, 'referred_fraction': 0.40289256198347106}}
+
+Ensemble: closeness to threshold  (internal-vs-external AUROC 0.779)
+  internal_test: wrong 22, error AUROC 0.902 | 10% rule refers 6.9%, sens on kept 0.995, system sens 0.995 | referrals for target: {'kept_only': {'referred': 0, 'referred_fraction': 0.0, 'positives_kept': 390, 'sensitivity_on_kept': 0.9794871794871794}, 'system': {'referred': 0, 'referred_fraction': 0.0}}
+  external_test: wrong 167, error AUROC 0.591 | 10% rule refers 31.2%, sens on kept 0.794, system sens 0.860 | referrals for target: {'kept_only': {'referred': 313, 'referred_fraction': 0.6466942148760331, 'positives_kept': 96, 'sensitivity_on_kept': 0.9583333333333334}, 'system': {'referred': 247, 'referred_fraction': 0.5103305785123967}}
+
+MC dropout: entropy  (internal-vs-external AUROC 0.764)
+  internal_test: wrong 24, error AUROC 0.841 | 10% rule refers 15.5%, sens on kept 0.997, system sens 0.997 | referrals for target: {'kept_only': {'referred': 0, 'referred_fraction': 0.0, 'positives_kept': 390, 'sensitivity_on_kept': 0.982051282051282}, 'system': {'referred': 0, 'referred_fraction': 0.0}}
+  external_test: wrong 171, error AUROC 0.545 | 10% rule refers 44.0%, sens on kept 0.966, system sens 0.979 | referrals for target: {'kept_only': {'referred': 200, 'referred_fraction': 0.4132231404958678, 'positives_kept': 156, 'sensitivity_on_kept': 0.9551282051282052}, 'system': {'referred': 167, 'referred_fraction': 0.3450413223140496}}
+
+MC dropout: disagreement (MI)  (internal-vs-external AUROC 0.759)
+  internal_test: wrong 24, error AUROC 0.834 | 10% rule refers 16.5%, sens on kept 0.997, system sens 0.997 | referrals for target: {'kept_only': {'referred': 0, 'referred_fraction': 0.0, 'positives_kept': 390, 'sensitivity_on_kept': 0.982051282051282}, 'system': {'referred': 0, 'referred_fraction': 0.0}}
+  external_test: wrong 171, error AUROC 0.550 | 10% rule refers 47.3%, sens on kept 0.979, system sens 0.988 | referrals for target: {'kept_only': {'referred': 183, 'referred_fraction': 0.378099173553719, 'positives_kept': 170, 'sensitivity_on_kept': 0.9529411764705882}, 'system': {'referred': 171, 'referred_fraction': 0.35330578512396693}}
+=== shift_eval  06:31
+Max softmax probability      AUROC 0.775 [0.750, 0.802] | warned: internal 6.7%, external 25.8% | batch 20: 0.975
+Energy                       AUROC 0.752 [0.725, 0.781] | warned: internal 8.2%, external 29.1% | batch 20: 0.999
+Mahalanobis (features)       AUROC 0.944 [0.932, 0.956] | warned: internal 5.3%, external 63.4% | batch 20: 1.000
+Ensemble disagreement        AUROC 0.749 [0.723, 0.777] | warned: internal 7.9%, external 25.6% | batch 20: 0.979
+Control: brightness only     AUROC 0.936 [0.921, 0.949] | warned: internal 3.2%, external 50.6% | batch 20: 0.970
+=== adapt  06:31
+source      n=    0 draw=0 | ext AUC 0.682 sens 0.731 spec 0.554 ECE 0.254 | int AUC 0.991 | 3s
+adabn       n=    0 draw=0 | ext AUC 0.680 sens 0.785 spec 0.479 ECE 0.297 | int AUC 0.987 | 16s
+recalibrate n=   50 draw=0 | ext AUC 0.682 sens 0.992 spec 0.095 ECE 0.070 | int AUC 0.991 | 3s
+finetune    n=   50 draw=0 | ext AUC 0.707 sens 0.983 spec 0.091 ECE 0.067 | int AUC 0.987 | 15s
+recalibrate n=   50 draw=1 | ext AUC 0.682 sens 0.773 spec 0.504 ECE 0.099 | int AUC 0.991 | 2s
+finetune    n=   50 draw=1 | ext AUC 0.676 sens 0.868 spec 0.417 ECE 0.063 | int AUC 0.983 | 14s
+recalibrate n=   50 draw=2 | ext AUC 0.682 sens 0.955 spec 0.202 ECE 0.065 | int AUC 0.991 | 3s
+finetune    n=   50 draw=2 | ext AUC 0.726 sens 1.000 spec 0.041 ECE 0.096 | int AUC 0.990 | 14s
+recalibrate n=   50 draw=3 | ext AUC 0.682 sens 0.868 spec 0.376 ECE 0.092 | int AUC 0.991 | 2s
+finetune    n=   50 draw=3 | ext AUC 0.698 sens 0.822 spec 0.483 ECE 0.096 | int AUC 0.985 | 14s
+recalibrate n=   50 draw=4 | ext AUC 0.682 sens 0.955 spec 0.223 ECE 0.069 | int AUC 0.991 | 2s
+finetune    n=   50 draw=4 | ext AUC 0.714 sens 0.992 spec 0.107 ECE 0.106 | int AUC 0.987 | 14s
+recalibrate n=  200 draw=0 | ext AUC 0.682 sens 0.971 spec 0.198 ECE 0.068 | int AUC 0.991 | 3s
+finetune    n=  200 draw=0 | ext AUC 0.733 sens 0.996 spec 0.079 ECE 0.074 | int AUC 0.989 | 42s
+recalibrate n=  200 draw=1 | ext AUC 0.682 sens 0.930 spec 0.281 ECE 0.064 | int AUC 0.991 | 3s
+finetune    n=  200 draw=1 | ext AUC 0.727 sens 0.921 spec 0.310 ECE 0.067 | int AUC 0.988 | 40s
+recalibrate n=  200 draw=2 | ext AUC 0.682 sens 0.955 spec 0.202 ECE 0.072 | int AUC 0.991 | 3s
+finetune    n=  200 draw=2 | ext AUC 0.721 sens 0.963 spec 0.227 ECE 0.057 | int AUC 0.989 | 40s
+recalibrate n=  200 draw=3 | ext AUC 0.682 sens 0.913 spec 0.289 ECE 0.062 | int AUC 0.991 | 3s
+finetune    n=  200 draw=3 | ext AUC 0.712 sens 0.942 spec 0.248 ECE 0.059 | int AUC 0.987 | 41s
+recalibrate n=  200 draw=4 | ext AUC 0.682 sens 0.955 spec 0.202 ECE 0.058 | int AUC 0.991 | 3s
+finetune    n=  200 draw=4 | ext AUC 0.733 sens 0.967 spec 0.219 ECE 0.072 | int AUC 0.987 | 40s
+recalibrate n= 1000 draw=0 | ext AUC 0.682 sens 0.959 spec 0.202 ECE 0.057 | int AUC 0.991 | 3s
+finetune    n= 1000 draw=0 | ext AUC 0.771 sens 0.983 spec 0.178 ECE 0.097 | int AUC 0.989 | 203s
+recalibrate n= 1000 draw=1 | ext AUC 0.682 sens 0.959 spec 0.202 ECE 0.070 | int AUC 0.991 | 3s
+finetune    n= 1000 draw=1 | ext AUC 0.765 sens 0.967 spec 0.231 ECE 0.075 | int AUC 0.990 | 197s
+recalibrate n= 1000 draw=2 | ext AUC 0.682 sens 0.955 spec 0.227 ECE 0.065 | int AUC 0.991 | 3s
+finetune    n= 1000 draw=2 | ext AUC 0.750 sens 0.975 spec 0.095 ECE 0.076 | int AUC 0.991 | 197s
+recalibrate n= 1000 draw=3 | ext AUC 0.682 sens 0.959 spec 0.202 ECE 0.057 | int AUC 0.991 | 3s
+finetune    n= 1000 draw=3 | ext AUC 0.759 sens 0.847 spec 0.517 ECE 0.126 | int AUC 0.989 | 197s
+recalibrate n= 1000 draw=4 | ext AUC 0.682 sens 0.955 spec 0.202 ECE 0.063 | int AUC 0.991 | 3s
+finetune    n= 1000 draw=4 | ext AUC 0.764 sens 0.975 spec 0.215 ECE 0.054 | int AUC 0.989 | 197s
+recalibrate n= 1956 draw=0 | ext AUC 0.682 sens 0.955 spec 0.219 ECE 0.058 | int AUC 0.991 | 4s
+finetune    n= 1956 draw=0 | ext AUC 0.764 sens 0.979 spec 0.190 ECE 0.058 | int AUC 0.985 | 388s
+recalibrate n= 1956 draw=1 | ext AUC 0.682 sens 0.955 spec 0.219 ECE 0.058 | int AUC 0.991 | 4s
+finetune    n= 1956 draw=1 | ext AUC 0.769 sens 0.979 spec 0.103 ECE 0.074 | int AUC 0.987 | 390s
+recalibrate n= 1956 draw=2 | ext AUC 0.682 sens 0.955 spec 0.219 ECE 0.058 | int AUC 0.991 | 4s
+finetune    n= 1956 draw=2 | ext AUC 0.772 sens 0.921 spec 0.421 ECE 0.084 | int AUC 0.989 | 392s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/srihithrao/Projects/xray-safety-audit/src/adapt.py", line 254, in <module>
+    main()
+  File "/Users/srihithrao/Projects/xray-safety-audit/src/adapt.py", line 249, in main
+    figure_adaptation(summary)
+  File "/Users/srihithrao/Projects/xray-safety-audit/src/adapt.py", line 208, in figure_adaptation
+    ax.errorbar(x, mean, yerr=[mean - low, high - mean], color=colour, marker=marker,
+  File "/Users/srihithrao/Projects/xray-safety-audit/.venv/lib/python3.11/site-packages/matplotlib/_api/deprecation.py", line 477, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/srihithrao/Projects/xray-safety-audit/.venv/lib/python3.11/site-packages/matplotlib/__init__.py", line 1531, in inner
+    return func(
+           ^^^^^
+  File "/Users/srihithrao/Projects/xray-safety-audit/.venv/lib/python3.11/site-packages/matplotlib/axes/_axes.py", line 4232, in errorbar
+    raise ValueError(
+ValueError: 'yerr' must not contain negative values

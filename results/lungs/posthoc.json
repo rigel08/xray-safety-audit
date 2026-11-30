@@ -1,0 +1,153 @@
+{
+  "note": "added after seeing the pre-registered results; exploratory",
+  "framing": {
+    "internal_train": {
+      "images": 4708,
+      "whole_frame_fraction": 0.7421410365335599,
+      "whole_frame_negative": 0.5831960461285008,
+      "whole_frame_pneumonia": 0.797366914710933,
+      "median_area_kept": 1.0
+    },
+    "internal_val": {
+      "images": 524,
+      "whole_frame_fraction": 0.7347328244274809,
+      "whole_frame_negative": 0.5703703703703704,
+      "whole_frame_pneumonia": 0.7917737789203085,
+      "median_area_kept": 1.0
+    },
+    "internal_test": {
+      "images": 624,
+      "whole_frame_fraction": 0.7596153846153846,
+      "whole_frame_negative": 0.6367521367521367,
+      "whole_frame_pneumonia": 0.8333333333333334,
+      "median_area_kept": 1.0
+    },
+    "external_test": {
+      "images": 484,
+      "whole_frame_fraction": 0.04132231404958678,
+      "whole_frame_negative": 0.0371900826446281,
+      "whole_frame_pneumonia": 0.045454545454545456,
+      "median_area_kept": 0.6665191650390627
+    }
+  },
+  "ensemble": {
+    "internal_test": {
+      "auc": {
+        "original_on_full": 0.9920337497260575,
+        "original_on_crops": 0.9907955292570677,
+        "lungs_on_crops": 0.9917926802542187,
+        "crop_at_test_time": {
+          "difference": -0.0012382204689898035,
+          "ci95": [
+            -0.002684637300021997,
+            -5.478851632722825e-05
+          ]
+        },
+        "then_retraining": {
+          "difference": 0.0009971509971510306,
+          "ci95": [
+            -0.0012056213017750562,
+            0.003364288845058029
+          ]
+        }
+      },
+      "sensitivity": {
+        "original_on_full": 0.9794871794871794,
+        "original_on_crops": 0.982051282051282,
+        "lungs_on_crops": 0.9871794871794872,
+        "crop_at_test_time": {
+          "difference": 0.002564102564102555,
+          "ci95": [
+            0.0,
+            0.007692307692307776
+          ]
+        },
+        "then_retraining": {
+          "difference": 0.005128205128205221,
+          "ci95": [
+            -0.00512820512820511,
+            0.015384615384615441
+          ]
+        }
+      },
+      "specificity": {
+        "original_on_full": 0.9401709401709402,
+        "original_on_crops": 0.9273504273504274,
+        "lungs_on_crops": 0.9273504273504274,
+        "crop_at_test_time": {
+          "difference": -0.012820512820512775,
+          "ci95": [
+            -0.02991452991452992,
+            0.0
+          ]
+        },
+        "then_retraining": {
+          "difference": 0.0,
+          "ci95": [
+            -0.021367521367521403,
+            0.021367521367521403
+          ]
+        }
+      }
+    },
+    "external_test": {
+      "auc": {
+        "original_on_full": 0.7036916877262483,
+        "original_on_crops": 0.6983300321016324,
+        "lungs_on_crops": 0.7115975684720989,
+        "crop_at_test_time": {
+          "difference": -0.005361655624615991,
+          "ci95": [
+            -0.02228331398128547,
+            0.012142698586162137
+          ]
+        },
+        "then_retraining": {
+          "difference": 0.013267536370466515,
+          "ci95": [
+            0.0008503517519295236,
+            0.025783757940031293
+          ]
+        }
+      },
+      "sensitivity": {
+        "original_on_full": 0.6983471074380165,
+        "original_on_crops": 0.7148760330578512,
+        "lungs_on_crops": 0.6074380165289256,
+        "crop_at_test_time": {
+          "difference": 0.016528925619834656,
+          "ci95": [
+            -0.016528925619834767,
+            0.04958677685950408
+          ]
+        },
+        "then_retraining": {
+          "difference": -0.1074380165289256,
+          "ci95": [
+            -0.14876033057851235,
+            -0.06611570247933884
+          ]
+        }
+      },
+      "specificity": {
+        "original_on_full": 0.6115702479338843,
+        "original_on_crops": 0.5289256198347108,
+        "lungs_on_crops": 0.6652892561983471,
+        "crop_at_test_time": {
+          "difference": -0.0826446280991735,
+          "ci95": [
+            -0.12396694214876036,
+            -0.04132231404958675
+          ]
+        },
+        "then_retraining": {
+          "difference": 0.13636363636363635,
+          "ci95": [
+            0.0950413223140496,
+            0.17768595041322321
+          ]
+        }
+      }
+    }
+  }
+}

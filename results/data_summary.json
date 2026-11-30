@@ -1,0 +1,119 @@
+{
+  "external_label_column": 6,
+  "external_label_names": [
+    "atelectasis",
+    "cardiomegaly",
+    "effusion",
+    "infiltration",
+    "mass",
+    "nodule",
+    "pneumonia",
+    "pneumothorax",
+    "consolidation",
+    "edema",
+    "emphysema",
+    "fibrosis",
+    "pleural",
+    "hernia"
+  ],
+  "internal": {
+    "train": {
+      "images": 4708,
+      "pneumonia": 3494,
+      "normal": 1214
+    },
+    "val": {
+      "images": 524,
+      "pneumonia": 389,
+      "normal": 135
+    },
+    "test": {
+      "images": 624,
+      "pneumonia": 390,
+      "normal": 234
+    }
+  },
+  "external": {
+    "pool": {
+      "chestmnist_split": "train",
+      "images_in_split": 78468,
+      "pneumonia_positive_in_split": 978,
+      "no_finding_in_split": 42405,
+      "selected_pneumonia": 978,
+      "selected_no_finding": 978,
+      "pneumonia_with_no_other_finding": 210,
+      "co_findings_among_pneumonia": {
+        "atelectasis": 188,
+        "cardiomegaly": 21,
+        "effusion": 195,
+        "infiltration": 414,
+        "mass": 42,
+        "nodule": 41,
+        "pneumothorax": 23,
+        "consolidation": 86,
+        "edema": 246,
+        "emphysema": 16,
+        "fibrosis": 10,
+        "pleural": 34,
+        "hernia": 2
+      }
+    },
+    "test": {
+      "chestmnist_split": "test",
+      "images_in_split": 22433,
+      "pneumonia_positive_in_split": 242,
+      "no_finding_in_split": 11928,
+      "selected_pneumonia": 242,
+      "selected_no_finding": 242,
+      "pneumonia_with_no_other_finding": 59,
+      "co_findings_among_pneumonia": {
+        "atelectasis": 41,
+        "cardiomegaly": 7,
+        "effusion": 36,
+        "infiltration": 105,
+        "mass": 13,
+        "nodule": 13,
+        "pneumothorax": 11,
+        "consolidation": 15,
+        "edema": 47,
+        "emphysema": 2,
+        "fibrosis": 1,
+        "pleural": 4,
+        "hernia": 0
+      }
+    }
+  },
+  "chestmnist_all_splits": {
+    "images": 112120,
+    "pneumonia": 1353,
+    "prevalence": 0.01206742775597574
+  },
+  "exact_duplicate_images": {
+    "internal_train vs internal_val": 8,
+    "internal_train vs internal_test": 0,
+    "internal_val vs internal_test": 0,
+    "external_pool vs external_test": 0
+  },
+  "pixel_intensity": {
+    "internal_train": {
+      "mean": 145.7747301281562,
+      "std": 44.92427708563635
+    },
+    "internal_val": {
+      "mean": 145.07666015625,
+      "std": 45.07862731130076
+    },
+    "internal_test": {
+      "mean": 143.7458326877692,
+      "std": 45.26874522084058
+    },
+    "external_pool": {
+      "mean": 124.87702664178329,
+      "std": 62.93865244580705
+    },
+    "external_test": {
+      "mean": 124.12274686955223,
+      "std": 63.02290272779066
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Exact versions this project was run with (Python 3.11, Apple M2, macOS).
+torch==2.15.0
+torchvision==0.29.2
+medmnist==3.0.2
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+pandas==3.1.1
+matplotlib==3.11.2
+pillow==13.0.0
+certifi==2026.11.20
+# notebook
+jupyter==1.1.1
+ipykernel==7.4.0
+nbconvert==7.17.2
+nbclient==0.11.0
+nbformat==5.11.1
+# optional API
+fastapi==0.165.0
+uvicorn==0.54.0
+python-multipart==0.0.34
+pytest==9.0.2

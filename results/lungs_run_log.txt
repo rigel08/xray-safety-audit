@@ -1,0 +1,59 @@
+=== masks 15:51
+internal_train: 558 of 4708 masks failed (11.9%)
+internal_val: 58 of 524 masks failed (11.1%)
+internal_test: 52 of 624 masks failed (8.3%)
+external_test: 13 of 484 masks failed (2.7%)
+=== lungs_train 17:09
+Device: mps
+lungs seed 0 | epoch  1 | train 0.2475 | val 0.1091 | AUC 0.9983 | 23s
+lungs seed 0 | epoch  2 | train 0.1195 | val 0.1984 | AUC 0.9974 | 24s
+lungs seed 0 | epoch  3 | train 0.1026 | val 0.0872 | AUC 0.9963 | 26s
+lungs seed 0 | epoch  4 | train 0.0825 | val 0.1118 | AUC 0.9967 | 26s
+lungs seed 0 | epoch  5 | train 0.0688 | val 0.1372 | AUC 0.9988 | 26s
+lungs seed 0 | epoch  6 | train 0.0639 | val 0.0752 | AUC 0.9987 | 23s
+lungs seed 0 | epoch  7 | train 0.0548 | val 0.0835 | AUC 0.9983 | 22s
+lungs seed 0 | epoch  8 | train 0.0562 | val 0.0537 | AUC 0.9985 | 23s
+lungs seed 0 | epoch  9 | train 0.0642 | val 0.0375 | AUC 0.9990 | 23s
+lungs seed 0 | epoch 10 | train 0.0533 | val 0.0506 | AUC 0.9985 | 29s
+lungs seed 1 | epoch  1 | train 0.2473 | val 0.2016 | AUC 0.9952 | 28s
+lungs seed 1 | epoch  2 | train 0.1351 | val 0.1061 | AUC 0.9961 | 23s
+lungs seed 1 | epoch  3 | train 0.0953 | val 0.0712 | AUC 0.9981 | 20s
+lungs seed 1 | epoch  4 | train 0.0788 | val 0.1077 | AUC 0.9974 | 24s
+lungs seed 1 | epoch  5 | train 0.0669 | val 0.0589 | AUC 0.9987 | 24s
+lungs seed 1 | epoch  6 | train 0.0586 | val 0.0455 | AUC 0.9984 | 22s
+lungs seed 1 | epoch  7 | train 0.0462 | val 0.0593 | AUC 0.9989 | 21s
+lungs seed 1 | epoch  8 | train 0.0533 | val 0.0838 | AUC 0.9981 | 21s
+lungs seed 1 | epoch  9 | train 0.0434 | val 0.0638 | AUC 0.9985 | 25s
+lungs seed 1 | epoch 10 | train 0.0425 | val 0.1837 | AUC 0.9981 | 22s
+lungs seed 2 | epoch  1 | train 0.2373 | val 0.1190 | AUC 0.9979 | 22s
+lungs seed 2 | epoch  2 | train 0.1272 | val 0.0736 | AUC 0.9977 | 23s
+lungs seed 2 | epoch  3 | train 0.0978 | val 0.1019 | AUC 0.9977 | 22s
+lungs seed 2 | epoch  4 | train 0.0880 | val 0.1049 | AUC 0.9977 | 20s
+lungs seed 2 | epoch  5 | train 0.0703 | val 0.0831 | AUC 0.9984 | 22s
+lungs seed 2 | epoch  6 | train 0.0719 | val 0.0988 | AUC 0.9989 | 23s
+lungs seed 2 | epoch  7 | train 0.0756 | val 0.0569 | AUC 0.9986 | 21s
+lungs seed 2 | epoch  8 | train 0.0589 | val 0.1399 | AUC 0.9977 | 24s
+lungs seed 2 | epoch  9 | train 0.0444 | val 0.0775 | AUC 0.9982 | 24s
+lungs seed 2 | epoch 10 | train 0.0410 | val 0.0342 | AUC 0.9992 | 25s
+lungs seed 3 | epoch  1 | train 0.2260 | val 0.1037 | AUC 0.9949 | 31s
+lungs seed 3 | epoch  2 | train 0.1200 | val 0.1077 | AUC 0.9964 | 24s
+lungs seed 3 | epoch  3 | train 0.0936 | val 0.0978 | AUC 0.9967 | 30s
+lungs seed 3 | epoch  4 | train 0.0826 | val 0.0777 | AUC 0.9972 | 25s
+lungs seed 3 | epoch  5 | train 0.0616 | val 0.0580 | AUC 0.9979 | 26s
+lungs seed 3 | epoch  6 | train 0.0601 | val 0.0671 | AUC 0.9975 | 22s
+lungs seed 3 | epoch  7 | train 0.0469 | val 0.0463 | AUC 0.9987 | 24s
+lungs seed 3 | epoch  8 | train 0.0519 | val 0.0498 | AUC 0.9986 | 26s
+lungs seed 3 | epoch  9 | train 0.0438 | val 0.0611 | AUC 0.9989 | 25s
+lungs seed 3 | epoch 10 | train 0.0433 | val 0.0925 | AUC 0.9986 | 21s
+lungs seed 4 | epoch  1 | train 0.2549 | val 0.1598 | AUC 0.9937 | 22s
+lungs seed 4 | epoch  2 | train 0.1305 | val 0.0971 | AUC 0.9965 | 24s
+lungs seed 4 | epoch  3 | train 0.0899 | val 0.0811 | AUC 0.9969 | 27s
+lungs seed 4 | epoch  4 | train 0.0827 | val 0.0639 | AUC 0.9982 | 25s
+lungs seed 4 | epoch  5 | train 0.0647 | val 0.0779 | AUC 0.9982 | 29s
+lungs seed 4 | epoch  6 | train 0.0730 | val 0.0639 | AUC 0.9986 | 23s
+lungs seed 4 | epoch  7 | train 0.0575 | val 0.0555 | AUC 0.9984 | 25s
+lungs seed 4 | epoch  8 | train 0.0424 | val 0.0666 | AUC 0.9989 | 25s
+lungs seed 4 | epoch  9 | train 0.0506 | val 0.0532 | AUC 0.9988 | 21s
+lungs seed 4 | epoch 10 | train 0.0446 | val 0.0603 | AUC 0.9988 | 22s
+=== lungs_eval 17:29
+Primary: external AUC 0.704 -> 0.712, difference +0.008 [-0.008575233932108536, 0.025289000068301242] -> inconclusive

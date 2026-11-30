@@ -1,0 +1,686 @@
+{
+  "referral_budget_on_internal_val": 0.1,
+  "primary_score": "ensemble_entropy",
+  "systems": {
+    "baseline": {
+      "internal_test": {
+        "auc": 0.99071882533421,
+        "accuracy": 0.9615384615384616,
+        "sensitivity": 0.9846153846153847,
+        "specificity": 0.9230769230769231,
+        "ece": 0.04635541394703221,
+        "brier": 0.03840631276181502
+      },
+      "external_test": {
+        "auc": 0.6824670446007786,
+        "accuracy": 0.6425619834710744,
+        "sensitivity": 0.731404958677686,
+        "specificity": 0.5537190082644629,
+        "ece": 0.26656924034270385,
+        "brier": 0.30476417028871267
+      }
+    },
+    "ensemble": {
+      "internal_test": {
+        "auc": 0.9920337497260575,
+        "accuracy": 0.9647435897435898,
+        "sensitivity": 0.9794871794871794,
+        "specificity": 0.9401709401709402,
+        "ece": 0.0542559707747165,
+        "brier": 0.04124628102475339
+      },
+      "external_test": {
+        "auc": 0.7036916877262483,
+        "accuracy": 0.6549586776859504,
+        "sensitivity": 0.6983471074380165,
+        "specificity": 0.6115702479338843,
+        "ece": 0.25209400857537373,
+        "brier": 0.29276551818854446
+      }
+    },
+    "mc_dropout": {
+      "internal_test": {
+        "auc": 0.9914529914529915,
+        "accuracy": 0.9615384615384616,
+        "sensitivity": 0.982051282051282,
+        "specificity": 0.9273504273504274,
+        "ece": 0.05194322030464122,
+        "brier": 0.04082320064154169
+      },
+      "external_test": {
+        "auc": 0.6893996311727342,
+        "accuracy": 0.6466942148760331,
+        "sensitivity": 0.71900826446281,
+        "specificity": 0.5743801652892562,
+        "ece": 0.25093717720465974,
+        "brier": 0.29184646502967365
+      }
+    }
+  },
+  "scores": {
+    "single_entropy": {
+      "label": "Single model: entropy",
+      "system": "baseline",
+      "deployable_cutoff": 0.1501305439608519,
+      "internal_test": {
+        "n_wrong": 24,
+        "mean_when_correct": 0.05573638602818709,
+        "mean_when_wrong": 0.27966746061079745,
+        "mean": 0.0643491196659798,
+        "error_detection_auroc": 0.8593055555555555,
+        "error_detection_ci95": [
+          0.7965920138888889,
+          0.9089652777777778
+        ],
+        "deployable_rule": {
+          "referred": 82,
+          "referred_fraction": 0.13141025641025642,
+          "accuracy_on_kept": 0.981549815498155,
+          "sensitivity_on_kept": 0.9973190348525469,
+          "specificity_on_kept": 0.9467455621301775,
+          "system_sensitivity": 0.9974358974358974,
+          "missed_pneumonia_not_referred": 1
+        },
+        "descriptive_referrals_for_target": {
+          "kept_only": {
+            "referred": 0,
+            "referred_fraction": 0.0,
+            "positives_kept": 390,
+            "sensitivity_on_kept": 0.9846153846153847
+          },
+          "system": {
+            "referred": 0,
+            "referred_fraction": 0.0
+          }
+        },
+        "descriptive_at_coverage": {
+          "0.9": {
+            "accuracy": 0.9768683274021353,
+            "sensitivity": 0.9947089947089947,
+            "system_sensitivity": 0.9948717948717949
+          },
+          "0.7": {
+            "accuracy": 0.9931350114416476,
+            "sensitivity": 1.0,
+            "system_sensitivity": 1.0
+          },
+          "0.5": {
+            "accuracy": 0.9967948717948718,
+            "sensitivity": 1.0,
+            "system_sensitivity": 1.0
+          }
+        }
+      },
+      "external_test": {
+        "n_wrong": 173,
+        "mean_when_correct": 0.18854250338089645,
+        "mean_when_wrong": 0.2428466707276125,
+        "mean": 0.20795287724656142,
+        "error_detection_auroc": 0.5600988792446517,
+        "error_detection_ci95": [
+          0.5100426556139992,
+          0.6119491478170362
+        ],
+        "deployable_rule": {
+          "referred": 200,
+          "referred_fraction": 0.4132231404958678,
+          "accuracy_on_kept": 0.6866197183098591,
+          "sensitivity_on_kept": 0.9271523178807947,
+          "specificity_on_kept": 0.41353383458646614,
+          "system_sensitivity": 0.9545454545454546,
+          "missed_pneumonia_not_referred": 11
+        },
+        "descriptive_referrals_for_target": {
+          "kept_only": {
+            "referred": 226,
+            "referred_fraction": 0.4669421487603306,
+            "positives_kept": 136,
+            "sensitivity_on_kept": 0.9558823529411765
+          },
+          "system": {
+            "referred": 195,
+            "referred_fraction": 0.40289256198347106
+          }
+        },
+        "descriptive_at_coverage": {
+          "0.9": {
+            "accuracy": 0.658256880733945,
+            "sensitivity": 0.8119266055045872,
+            "system_sensitivity": 0.8305785123966942
+          },
+          "0.7": {
+            "accuracy": 0.6755162241887905,
+            "sensitivity": 0.88268156424581,
+            "system_sensitivity": 0.9132231404958677
+          },
+          "0.5": {
+            "accuracy": 0.6776859504132231,
+            "sensitivity": 0.953125,
+            "system_sensitivity": 0.9752066115702479
+          }
+        }
+      },
+      "external_vs_internal_auroc": 0.7750483418097054
+    },
+    "ensemble_entropy": {
+      "label": "Ensemble: entropy",
+      "system": "ensemble",
+      "deployable_cutoff": 0.20940070430699406,
+      "internal_test": {
+        "n_wrong": 22,
+        "mean_when_correct": 0.08515006706446948,
+        "mean_when_wrong": 0.2752870561493411,
+        "mean": 0.09185361475656433,
+        "error_detection_auroc": 0.8243733011174872,
+        "error_detection_ci95": [
+          0.7628964059196619,
+          0.8807780881908789
+        ],
+        "deployable_rule": {
+          "referred": 97,
+          "referred_fraction": 0.15544871794871795,
+          "accuracy_on_kept": 0.9791271347248577,
+          "sensitivity_on_kept": 0.9973404255319149,
+          "specificity_on_kept": 0.9337748344370861,
+          "system_sensitivity": 0.9974358974358974,
+          "missed_pneumonia_not_referred": 1
+        },
+        "descriptive_referrals_for_target": {
+          "kept_only": {
+            "referred": 0,
+            "referred_fraction": 0.0,
+            "positives_kept": 390,
+            "sensitivity_on_kept": 0.9794871794871794
+          },
+          "system": {
+            "referred": 0,
+            "referred_fraction": 0.0
+          }
+        },
+        "descriptive_at_coverage": {
+          "0.9": {
+            "accuracy": 0.9750889679715302,
+            "sensitivity": 0.9973890339425587,
+            "system_sensitivity": 0.9974358974358974
+          },
+          "0.7": {
+            "accuracy": 0.9908466819221968,
+            "sensitivity": 1.0,
+            "system_sensitivity": 1.0
+          },
+          "0.5": {
+            "accuracy": 0.9967948717948718,
+            "sensitivity": 1.0,
+            "system_sensitivity": 1.0
+          }
+        }
+      },
+      "external_test": {
+        "n_wrong": 167,
+        "mean_when_correct": 0.23946192090865312,
+        "mean_when_wrong": 0.289110112762725,
+        "mean": 0.2565925986764837,
+        "error_detection_auroc": 0.5614575265872042,
+        "error_detection_ci95": [
+          0.5049868716825024,
+          0.6158630688150513
+        ],
+        "deployable_rule": {
+          "referred": 225,
+          "referred_fraction": 0.46487603305785125,
+          "accuracy_on_kept": 0.6872586872586872,
+          "sensitivity_on_kept": 0.9659863945578231,
+          "specificity_on_kept": 0.32142857142857145,
+          "system_sensitivity": 0.9793388429752066,
+          "missed_pneumonia_not_referred": 5
+        },
+        "descriptive_referrals_for_target": {
+          "kept_only": {
+            "referred": 194,
+            "referred_fraction": 0.40082644628099173,
+            "positives_kept": 157,
+            "sensitivity_on_kept": 0.9554140127388535
+          },
+          "system": {
+            "referred": 154,
+            "referred_fraction": 0.3181818181818182
+          }
+        },
+        "descriptive_at_coverage": {
+          "0.9": {
+            "accuracy": 0.6651376146788991,
+            "sensitivity": 0.7647058823529411,
+            "system_sensitivity": 0.7851239669421488
+          },
+          "0.7": {
+            "accuracy": 0.6784660766961652,
+            "sensitivity": 0.9116022099447514,
+            "system_sensitivity": 0.9338842975206612
+          },
+          "0.5": {
+            "accuracy": 0.6818181818181818,
+            "sensitivity": 0.9781021897810219,
+            "system_sensitivity": 0.987603305785124
+          }
+        }
+      },
+      "external_vs_internal_auroc": 0.7563837677474041
+    },
+    "ensemble_mutual_information": {
+      "label": "Ensemble: disagreement (MI)",
+      "system": "ensemble",
+      "deployable_cutoff": 0.03145962080571044,
+      "internal_test": {
+        "n_wrong": 22,
+        "mean_when_correct": 0.014728766347745169,
+        "mean_when_wrong": 0.04697407680994381,
+        "mean": 0.01586562024224576,
+        "error_detection_auroc": 0.8198429477499245,
+        "error_detection_ci95": [
+          0.762530202355784,
+          0.874886741165811
+        ],
+        "deployable_rule": {
+          "referred": 92,
+          "referred_fraction": 0.14743589743589744,
+          "accuracy_on_kept": 0.9774436090225563,
+          "sensitivity_on_kept": 0.9973404255319149,
+          "specificity_on_kept": 0.9294871794871795,
+          "system_sensitivity": 0.9974358974358974,
+          "missed_pneumonia_not_referred": 1
+        },
+        "descriptive_referrals_for_target": {
+          "kept_only": {
+            "referred": 0,
+            "referred_fraction": 0.0,
+            "positives_kept": 390,
+            "sensitivity_on_kept": 0.9794871794871794
+          },
+          "system": {
+            "referred": 0,
+            "referred_fraction": 0.0
+          }
+        },
+        "descriptive_at_coverage": {
+          "0.9": {
+            "accuracy": 0.9750889679715302,
+            "sensitivity": 0.9947368421052631,
+            "system_sensitivity": 0.9948717948717949
+          },
+          "0.7": {
+            "accuracy": 0.9908466819221968,
+            "sensitivity": 1.0,
+            "system_sensitivity": 1.0
+          },
+          "0.5": {
+            "accuracy": 1.0,
+            "sensitivity": 1.0,
+            "system_sensitivity": 1.0
+          }
+        }
+      },
+      "external_test": {
+        "n_wrong": 167,
+        "mean_when_correct": 0.04204968770949829,
+        "mean_when_wrong": 0.05588666370499501,
+        "mean": 0.04682401620381224,
+        "error_detection_auroc": 0.5696556413985909,
+        "error_detection_ci95": [
+          0.5132270159995467,
+          0.6205524282664955
+        ],
+        "deployable_rule": {
+          "referred": 212,
+          "referred_fraction": 0.4380165289256198,
+          "accuracy_on_kept": 0.6875,
+          "sensitivity_on_kept": 0.9411764705882353,
+          "specificity_on_kept": 0.36134453781512604,
+          "system_sensitivity": 0.9628099173553719,
+          "missed_pneumonia_not_referred": 9
+        },
+        "descriptive_referrals_for_target": {
+          "kept_only": {
+            "referred": 219,
+            "referred_fraction": 0.4524793388429752,
+            "positives_kept": 150,
+            "sensitivity_on_kept": 0.9533333333333334
+          },
+          "system": {
+            "referred": 195,
+            "referred_fraction": 0.40289256198347106
+          }
+        },
+        "descriptive_at_coverage": {
+          "0.9": {
+            "accuracy": 0.6674311926605505,
+            "sensitivity": 0.7660550458715596,
+            "system_sensitivity": 0.7892561983471075
+          },
+          "0.7": {
+            "accuracy": 0.6784660766961652,
+            "sensitivity": 0.8784530386740331,
+            "system_sensitivity": 0.9090909090909091
+          },
+          "0.5": {
+            "accuracy": 0.6942148760330579,
+            "sensitivity": 0.9782608695652174,
+            "system_sensitivity": 0.987603305785124
+          }
+        }
+      },
+      "external_vs_internal_auroc": 0.7488609874973511
+    },
+    "ensemble_margin": {
+      "label": "Ensemble: closeness to threshold",
+      "system": "ensemble",
+      "deployable_cutoff": -1.9347660649091916,
+      "internal_test": {
+        "n_wrong": 22,
+        "mean_when_correct": -7.180417591149689,
+        "mean_when_wrong": -2.1660007543595454,
+        "mean": -7.003627253955164,
+        "error_detection_auroc": 0.9018423437028088,
+        "error_detection_ci95": [
+          0.8476932950770161,
+          0.9459434460887949
+        ],
+        "deployable_rule": {
+          "referred": 43,
+          "referred_fraction": 0.06891025641025642,
+          "accuracy_on_kept": 0.9793459552495697,
+          "sensitivity_on_kept": 0.9945945945945946,
+          "specificity_on_kept": 0.95260663507109,
+          "system_sensitivity": 0.9948717948717949,
+          "missed_pneumonia_not_referred": 2
+        },
+        "descriptive_referrals_for_target": {
+          "kept_only": {
+            "referred": 0,
+            "referred_fraction": 0.0,
+            "positives_kept": 390,
+            "sensitivity_on_kept": 0.9794871794871794
+          },
+          "system": {
+            "referred": 0,
+            "referred_fraction": 0.0
+          }
+        },
+        "descriptive_at_coverage": {
+          "0.9": {
+            "accuracy": 0.9839857651245552,
+            "sensitivity": 0.997229916897507,
+            "system_sensitivity": 0.9974358974358974
+          },
+          "0.7": {
+            "accuracy": 0.9977116704805492,
+            "sensitivity": 1.0,
+            "system_sensitivity": 1.0
+          },
+          "0.5": {
+            "accuracy": 0.9967948717948718,
+            "sensitivity": 1.0,
+            "system_sensitivity": 1.0
+          }
+        }
+      },
+      "external_test": {
+        "n_wrong": 167,
+        "mean_when_correct": -3.9801113078343127,
+        "mean_when_wrong": -3.162829964478111,
+        "mean": -3.698115472420086,
+        "error_detection_auroc": 0.5905853907327301,
+        "error_detection_ci95": [
+          0.5387927614801942,
+          0.6438915544305709
+        ],
+        "deployable_rule": {
+          "referred": 151,
+          "referred_fraction": 0.3119834710743802,
+          "accuracy_on_kept": 0.6906906906906907,
+          "sensitivity_on_kept": 0.793939393939394,
+          "specificity_on_kept": 0.5892857142857143,
+          "system_sensitivity": 0.859504132231405,
+          "missed_pneumonia_not_referred": 34
+        },
+        "descriptive_referrals_for_target": {
+          "kept_only": {
+            "referred": 313,
+            "referred_fraction": 0.6466942148760331,
+            "positives_kept": 96,
+            "sensitivity_on_kept": 0.9583333333333334
+          },
+          "system": {
+            "referred": 247,
+            "referred_fraction": 0.5103305785123967
+          }
+        },
+        "descriptive_at_coverage": {
+          "0.9": {
+            "accuracy": 0.6605504587155964,
+            "sensitivity": 0.7037037037037037,
+            "system_sensitivity": 0.7355371900826446
+          },
+          "0.7": {
+            "accuracy": 0.6843657817109144,
+            "sensitivity": 0.7764705882352941,
+            "system_sensitivity": 0.8429752066115702
+          },
+          "0.5": {
+            "accuracy": 0.71900826446281,
+            "sensitivity": 0.88,
+            "system_sensitivity": 0.9380165289256198
+          }
+        }
+      },
+      "external_vs_internal_auroc": 0.7785150455605
+    },
+    "mc_entropy": {
+      "label": "MC dropout: entropy",
+      "system": "mc_dropout",
+      "deployable_cutoff": 0.2817533115049412,
+      "internal_test": {
+        "n_wrong": 24,
+        "mean_when_correct": 0.09526435579633853,
+        "mean_when_wrong": 0.3336112661101156,
+        "mean": 0.10443154465456073,
+        "error_detection_auroc": 0.8411805555555556,
+        "error_detection_ci95": [
+          0.7806875000000001,
+          0.8938958333333334
+        ],
+        "deployable_rule": {
+          "referred": 97,
+          "referred_fraction": 0.15544871794871795,
+          "accuracy_on_kept": 0.9772296015180265,
+          "sensitivity_on_kept": 0.9973190348525469,
+          "specificity_on_kept": 0.9285714285714286,
+          "system_sensitivity": 0.9974358974358974,
+          "missed_pneumonia_not_referred": 1
+        },
+        "descriptive_referrals_for_target": {
+          "kept_only": {
+            "referred": 0,
+            "referred_fraction": 0.0,
+            "positives_kept": 390,
+            "sensitivity_on_kept": 0.982051282051282
+          },
+          "system": {
+            "referred": 0,
+            "referred_fraction": 0.0
+          }
+        },
+        "descriptive_at_coverage": {
+          "0.9": {
+            "accuracy": 0.9768683274021353,
+            "sensitivity": 0.9973614775725593,
+            "system_sensitivity": 0.9974358974358974
+          },
+          "0.7": {
+            "accuracy": 0.9908466819221968,
+            "sensitivity": 1.0,
+            "system_sensitivity": 1.0
+          },
+          "0.5": {
+            "accuracy": 0.9967948717948718,
+            "sensitivity": 1.0,
+            "system_sensitivity": 1.0
+          }
+        }
+      },
+      "external_test": {
+        "n_wrong": 171,
+        "mean_when_correct": 0.26695310249796644,
+        "mean_when_wrong": 0.3101220542511994,
+        "mean": 0.28220494289012105,
+        "error_detection_auroc": 0.5454103843207593,
+        "error_detection_ci95": [
+          0.49245090895502863,
+          0.6004413990247183
+        ],
+        "deployable_rule": {
+          "referred": 213,
+          "referred_fraction": 0.44008264462809915,
+          "accuracy_on_kept": 0.6715867158671587,
+          "sensitivity_on_kept": 0.9664429530201343,
+          "specificity_on_kept": 0.3114754098360656,
+          "system_sensitivity": 0.9793388429752066,
+          "missed_pneumonia_not_referred": 5
+        },
+        "descriptive_referrals_for_target": {
+          "kept_only": {
+            "referred": 200,
+            "referred_fraction": 0.4132231404958678,
+            "positives_kept": 156,
+            "sensitivity_on_kept": 0.9551282051282052
+          },
+          "system": {
+            "referred": 167,
+            "referred_fraction": 0.3450413223140496
+          }
+        },
+        "descriptive_at_coverage": {
+          "0.9": {
+            "accuracy": 0.6467889908256881,
+            "sensitivity": 0.7733333333333333,
+            "system_sensitivity": 0.7892561983471075
+          },
+          "0.7": {
+            "accuracy": 0.6784660766961652,
+            "sensitivity": 0.9184782608695652,
+            "system_sensitivity": 0.9380165289256198
+          },
+          "0.5": {
+            "accuracy": 0.6818181818181818,
+            "sensitivity": 0.9712230215827338,
+            "system_sensitivity": 0.9834710743801653
+          }
+        }
+      },
+      "external_vs_internal_auroc": 0.764035680228862
+    },
+    "mc_mutual_information": {
+      "label": "MC dropout: disagreement (MI)",
+      "system": "mc_dropout",
+      "deployable_cutoff": 0.043021325990669046,
+      "internal_test": {
+        "n_wrong": 24,
+        "mean_when_correct": 0.016998837067072094,
+        "mean_when_wrong": 0.053724566163067505,
+        "mean": 0.01841136510922576,
+        "error_detection_auroc": 0.8336805555555555,
+        "error_detection_ci95": [
+          0.7770746527777778,
+          0.8851545138888889
+        ],
+        "deployable_rule": {
+          "referred": 103,
+          "referred_fraction": 0.16506410256410256,
+          "accuracy_on_kept": 0.982725527831094,
+          "sensitivity_on_kept": 0.9973404255319149,
+          "specificity_on_kept": 0.9448275862068966,
+          "system_sensitivity": 0.9974358974358974,
+          "missed_pneumonia_not_referred": 1
+        },
+        "descriptive_referrals_for_target": {
+          "kept_only": {
+            "referred": 0,
+            "referred_fraction": 0.0,
+            "positives_kept": 390,
+            "sensitivity_on_kept": 0.982051282051282
+          },
+          "system": {
+            "referred": 0,
+            "referred_fraction": 0.0
+          }
+        },
+        "descriptive_at_coverage": {
+          "0.9": {
+            "accuracy": 0.9697508896797153,
+            "sensitivity": 0.9921259842519685,
+            "system_sensitivity": 0.9923076923076923
+          },
+          "0.7": {
+            "accuracy": 0.988558352402746,
+            "sensitivity": 1.0,
+            "system_sensitivity": 1.0
+          },
+          "0.5": {
+            "accuracy": 0.9967948717948718,
+            "sensitivity": 1.0,
+            "system_sensitivity": 1.0
+          }
+        }
+      },
+      "external_test": {
+        "n_wrong": 171,
+        "mean_when_correct": 0.05147571653722099,
+        "mean_when_wrong": 0.060373531234522285,
+        "mean": 0.0546193659447386,
+        "error_detection_auroc": 0.5500065392448106,
+        "error_detection_ci95": [
+          0.49447013433477194,
+          0.6041930571903668
+        ],
+        "deployable_rule": {
+          "referred": 229,
+          "referred_fraction": 0.4731404958677686,
+          "accuracy_on_kept": 0.6784313725490196,
+          "sensitivity_on_kept": 0.9794520547945206,
+          "specificity_on_kept": 0.27522935779816515,
+          "system_sensitivity": 0.987603305785124,
+          "missed_pneumonia_not_referred": 3
+        },
+        "descriptive_referrals_for_target": {
+          "kept_only": {
+            "referred": 183,
+            "referred_fraction": 0.378099173553719,
+            "positives_kept": 170,
+            "sensitivity_on_kept": 0.9529411764705882
+          },
+          "system": {
+            "referred": 171,
+            "referred_fraction": 0.35330578512396693
+          }
+        },
+        "descriptive_at_coverage": {
+          "0.9": {
+            "accuracy": 0.6559633027522935,
+            "sensitivity": 0.7837837837837838,
+            "system_sensitivity": 0.8016528925619835
+          },
+          "0.7": {
+            "accuracy": 0.6666666666666666,
+            "sensitivity": 0.8882978723404256,
+            "system_sensitivity": 0.9132231404958677
+          },
+          "0.5": {
+            "accuracy": 0.6694214876033058,
+            "sensitivity": 0.9787234042553191,
+            "system_sensitivity": 0.987603305785124
+          }
+        }
+      },
+      "external_vs_internal_auroc": 0.7587313254926891
+    }
+  }
+}

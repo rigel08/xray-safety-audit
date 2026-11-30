@@ -1,0 +1,10 @@
+.venv/
+data/
+checkpoints/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+results/predictions/features_*.npz
+space/model.pt
+space/src/
