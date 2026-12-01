@@ -1,4 +1,4 @@
-# Model card: paediatric pneumonia flag (5-model ensemble)
+# Model card: SecondSite paediatric pneumonia flag (5-model ensemble)
 
 > **Research artefact. Not a medical device. Not approved for any clinical use.**
 
@@ -103,6 +103,10 @@ Measured after the cutoffs were fixed; the combination was not tuned.
    +0.025). Blanking everything outside the lungs did not either (-0.017, -0.035 to +0.001), and
    those models fell to 0.009 specificity with the centre greyed.
 7. **Pneumonia in isolation** was detected less often than pneumonia with other findings.
+
+8. **Attention is not lung-focused:** a median 46% of the Grad-CAM map fell outside the lungs on
+   internal test and 61% externally, close to the share of image area there. An attention flag did
+   not separate right from wrong predictions (exploratory, coarse 4 x 4 maps).
 
 ## Before anyone considered real use
 

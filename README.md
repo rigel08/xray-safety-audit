@@ -1,17 +1,75 @@
-# X-ray model safety audit
+# SecondSite: a chest X-ray safety audit
 
-A pneumonia classifier that looks excellent at its own hospital is moved to another one. This
-project measures what breaks, and whether the usual safety tools (calibration, uncertainty,
-referral to a radiologist, shift detection, a few local labels) catch it.
+**This pneumonia model scored 0.99 AUC at its own hospital and 0.68 on X-rays from elsewhere, and
+its safety checks only partly noticed.**
+
+*Can medical AI be trusted?* That is the question behind this project series, and SecondSite is its
+anchor: freeze a good model, move it to a second source, and test every reason someone might give
+for still trusting it.
 
 > **Not for clinical use.** A research and learning project, not a medical device.
 
+## Audit report summary
+
+**System audited:** ImageNet-pretrained ResNet18 (single model and 5-model ensemble), trained on
+children's X-rays from Guangzhou (PneumoniaMNIST). **Second source:** 484 NIH X-rays, mostly
+adults (ChestMNIST). **Verdict: do not move this model to a new site as it is.**
+
+| Check | Finding | Result |
+|---|---|---|
+| Discrimination | Single-model AUC 0.991 → **0.682**; missed pneumonia 6 of 390 → 65 of 242 | Fail |
+| Calibration | ECE 0.046 → **0.267**; temperature scaling fitted at home gave 0.254 | Fail |
+| Subgroups | External sensitivity **0.475** for pneumonia alone (n = 59) vs 0.770 with other findings (n = 183) | Concern |
+| Uncertainty | Finds errors at AUROC 0.824 at home, **0.561** elsewhere | Fail |
+| Shift detection | AUROC 0.944, but a brightness-only control gets **0.936** | Partial |
+| Fragility | Greying the image border: home specificity 0.940 → **0.120** | Fail |
+| Lung-crop retraining (pre-registered) | External AUC +0.008 (-0.009 to +0.025) | Inconclusive |
+| Lung-mask retraining (pre-registered) | External AUC -0.017 (-0.035 to +0.001); mask shape alone predicts the home label (AUC 0.884) | Inconclusive |
+| Grad-CAM attention flag (exploratory) | Outside-lung attention did not pick out wrong predictions | Not useful |
+| Local labels | Fine-tuning on 1956 labels: external AUC 0.768 | Partial |
+
+Shortcut learning is a plausible explanation for some of this, but **it was not demonstrated**: the
+tests show fragility and cues the model *could* use, not which cue it uses.
+
 ![Same model, same threshold, new hospital](results/figures/site_comparison.png)
+
+[Full report](REPORT.md) · [Model card](MODEL_CARD.md) · [Decisions](DECISIONS.md)
+
+## Interactive demo
+
+```bash
+bash demo.sh
+```
+
+Open http://127.0.0.1:7860, pick an X-ray (a seeded random draw from both test sets) or upload one,
+and see the prediction, a Grad-CAM map and the audit flags. It runs locally. It needs the trained
+models (`bash run_all.sh`) and, for the attention check, the lung masks (`bash run_lungs.sh`).
+
+![The demo on a random external example that the model misses](docs/demo.png)
+
+*The default example (first of the random external draws): labelled pneumonia, not flagged, with
+two audit warnings. Image: NIH ChestX-ray14 via MedMNIST v2, CC BY 4.0.*
+
+## Where does the model look? (exploratory)
+
+Added after every other result had been seen. Share of the ensemble's Grad-CAM map outside the
+lungs (mask widened by 5 pixels; only images whose mask passed). The flag cutoff, 73% outside, is
+the 95th percentile of internal validation.
+
+| Set | Scored | Median attention outside lungs | Median image area outside lungs | Flagged | Wrong when flagged / not |
+|---|---|---|---|---|---|
+| Internal test | 472 of 624 | 45.7% | 41.5% | 8.7% | 4.9% / 4.4% |
+| External test | 455 of 484 | 61.4% | 54.4% | 20.9% | 32.6% / 36.1% |
+
+Attention falls outside the lungs about as much as the area there would predict, so it is not
+concentrated on lung. It was flagged more often at the new source, but flagged images were not
+wrong much more or less often. Grad-CAM here has only 4 x 4 cells, so this is a crude measure.
+Images with no positive pneumonia evidence cannot be scored.
+[Numbers](results/attention.md).
 
 ## Headline results
 
-Train on children's X-rays from Guangzhou (PneumoniaMNIST). Freeze every rule. Test on NIH X-rays
-(ChestMNIST: "pneumonia" vs "no finding", mostly adults).
+Train at one source, freeze every rule, test at the other.
 
 | Single model, threshold fixed on internal validation | Internal test (624) | External test (484) |
 |---|---|---|
@@ -92,7 +150,7 @@ python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 bash run_all.sh              # downloads 1.5 GB, trains, evaluates everything
-python -m pytest -q          # 21 tests
+python -m pytest -q          # 25 tests
 python notebooks/build_notebook.py
 jupyter nbconvert --to notebook --execute --inplace notebooks/audit.ipynb
 ```
@@ -227,9 +285,11 @@ src/adapt.py             learning from external labels
 src/greying.py           border and centre greying test
 src/masks.py, lungs*.py  lung-crop experiment
 src/masked*.py           lung-masked experiment
+src/gradcam.py, attention.py  Grad-CAM and the attention check
 src/auditor.py           decision logic shared by the API and the Space
 src/summary.py           result tables
 api/, Dockerfile         demo service
+demo/, demo.sh           local interactive demo
 space/                   Hugging Face Space version
 notebooks/, tests/       walkthrough and unit tests
 LEARN.md, INTERVIEW.md   study notes
