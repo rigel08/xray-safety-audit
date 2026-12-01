@@ -1,0 +1,55 @@
+{
+  "note": "exploratory, designed after the other results were seen",
+  "flag_percentile": 95,
+  "sets": {
+    "internal_val": {
+      "images": 524,
+      "scored": 349,
+      "mask_failed": 58,
+      "no_positive_evidence": 117,
+      "median_outside_share": 0.45775237679481506,
+      "median_outside_area": 0.4632568359375,
+      "share_above_area": 0.4326647564469914,
+      "flagged": 18,
+      "flagged_fraction": 0.05157593123209169,
+      "error_rate_flagged": 0.0,
+      "error_rate_not_flagged": 0.0513595166163142,
+      "wrong_flagged": 0,
+      "wrong_not_flagged": 17,
+      "not_flagged": 331
+    },
+    "internal_test": {
+      "images": 624,
+      "scored": 472,
+      "mask_failed": 52,
+      "no_positive_evidence": 100,
+      "median_outside_share": 0.4572773575782776,
+      "median_outside_area": 0.415374755859375,
+      "share_above_area": 0.5360169491525424,
+      "flagged": 41,
+      "flagged_fraction": 0.08686440677966102,
+      "error_rate_flagged": 0.04878048780487805,
+      "error_rate_not_flagged": 0.04408352668213457,
+      "wrong_flagged": 2,
+      "wrong_not_flagged": 19,
+      "not_flagged": 431
+    },
+    "external_test": {
+      "images": 484,
+      "scored": 455,
+      "mask_failed": 13,
+      "no_positive_evidence": 16,
+      "median_outside_share": 0.6139955520629883,
+      "median_outside_area": 0.5435791015625,
+      "share_above_area": 0.610989010989011,
+      "flagged": 95,
+      "flagged_fraction": 0.2087912087912088,
+      "error_rate_flagged": 0.3263157894736842,
+      "error_rate_not_flagged": 0.3611111111111111,
+      "wrong_flagged": 31,
+      "wrong_not_flagged": 130,
+      "not_flagged": 360
+    }
+  },
+  "flag_cutoff": 0.7341419816017151
+}

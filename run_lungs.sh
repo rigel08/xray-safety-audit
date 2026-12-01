@@ -8,3 +8,4 @@ python -m src.masks --download   # 273 MB segmentation weights (first run), mask
 python -m src.lungs_train        # five lungs-only models
 python -m src.lungs_eval         # paired comparison with the originals
 python -m src.lungs_posthoc      # exploratory checks added after the results
+python -m src.attention          # exploratory Grad-CAM attention check (used by the demo)

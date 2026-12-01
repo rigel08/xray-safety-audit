@@ -67,3 +67,6 @@ MASKED_TEMPLATE_VOTE = 0.5   # failed masks: pixels that are lung in this share 
 MASKED_OUTLINE_SIZE = 32     # outline-only control: mask averaged down to this size
 MASKED_COLLAPSE = 0.50       # internal specificity drop with border greyed: "still collapses"
 MASKED_NO_COLLAPSE = 0.10    # drop at or below this: "no longer collapses"
+
+# Grad-CAM attention check (exploratory, added after all other results had been seen).
+ATTENTION_FLAG_PERCENTILE = 95  # flag outside-lung share above this percentile of internal val
