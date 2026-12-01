@@ -279,18 +279,18 @@ finetune    n= 1956 draw=2 | ext AUC 0.772 sens 0.921 spec 0.421 ECE 0.084 | int
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/Users/srihithrao/Projects/xray-safety-audit/src/adapt.py", line 254, in <module>
+  File "src/adapt.py", line 254, in <module>
     main()
-  File "/Users/srihithrao/Projects/xray-safety-audit/src/adapt.py", line 249, in main
+  File "src/adapt.py", line 249, in main
     figure_adaptation(summary)
-  File "/Users/srihithrao/Projects/xray-safety-audit/src/adapt.py", line 208, in figure_adaptation
+  File "src/adapt.py", line 208, in figure_adaptation
     ax.errorbar(x, mean, yerr=[mean - low, high - mean], color=colour, marker=marker,
-  File "/Users/srihithrao/Projects/xray-safety-audit/.venv/lib/python3.11/site-packages/matplotlib/_api/deprecation.py", line 477, in wrapper
+  File ".venv/lib/python3.11/site-packages/matplotlib/_api/deprecation.py", line 477, in wrapper
     return func(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/srihithrao/Projects/xray-safety-audit/.venv/lib/python3.11/site-packages/matplotlib/__init__.py", line 1531, in inner
+  File ".venv/lib/python3.11/site-packages/matplotlib/__init__.py", line 1531, in inner
     return func(
            ^^^^^
-  File "/Users/srihithrao/Projects/xray-safety-audit/.venv/lib/python3.11/site-packages/matplotlib/axes/_axes.py", line 4232, in errorbar
+  File ".venv/lib/python3.11/site-packages/matplotlib/axes/_axes.py", line 4232, in errorbar
     raise ValueError(
 ValueError: 'yerr' must not contain negative values
