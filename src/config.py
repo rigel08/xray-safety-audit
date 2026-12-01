@@ -49,7 +49,7 @@ ADAPT_LEARNING_RATE = 3e-5  # smaller than from-scratch: adjust the model, don't
 ADAPT_FOLDS = 5  # cross-fitting folds used to pick the threshold from the labelled images
 
 # --- Shortcut experiment: lungs-only inputs -----------------------------------------------
-# Written on 2026-11-30, before any lung mask or lungs-only model existed. See PREREGISTRATION.md.
+# Written on 2026-11-30, before any lung mask or lungs-only model existed. See docs/PREREGISTRATION.md.
 LUNG_PRIMARY_OUTCOME = "external_test ROC-AUC, 5-model ensemble, lungs-only minus original"
 LUNG_PRIMARY_SYSTEM = "ensemble"
 LUNG_MASK_THRESHOLD = 0.5  # segmentation probability above which a pixel is lung
@@ -60,7 +60,7 @@ LUNG_MAX_TOTAL_AREA = 0.70  # ... or more than this
 LUNG_REVIEW_PER_SET = 40  # random masks per set to inspect by eye
 GREY_BORDER = 18  # pixels per side at 128 px: Level 1's 32 of 224, about 49% of the area
 
-# Lung-masked experiment (PREREGISTRATION_MASKED.md). Fixed before building or scoring.
+# Lung-masked experiment (docs/PREREGISTRATION_MASKED.md). Fixed before building or scoring.
 MASKED_DILATION = 5          # pixels at 128 px, square window of side 2 * 5 + 1
 MASKED_FILL = 114            # uint8 value outside the dilated mask, about the ImageNet mean
 MASKED_TEMPLATE_VOTE = 0.5   # failed masks: pixels that are lung in this share of good train masks

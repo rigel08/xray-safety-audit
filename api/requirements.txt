@@ -1,4 +1,4 @@
-# Only what the API imports. Torch is installed separately (CPU build) in the Dockerfile.
+# Only what the API imports. Install torch separately.
 numpy==2.4.6
 scipy==1.17.1
 scikit-learn==1.9.1

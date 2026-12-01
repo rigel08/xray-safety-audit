@@ -1,4 +1,4 @@
-"""The decision logic shared by the API and the Hugging Face Space: one image in, a prediction and
+"""The decision logic shared by the API and the demo: one image in, a prediction and
 the reasons not to trust it out. All cut-offs come from a bundle fitted on internal data."""
 import io
 

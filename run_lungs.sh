@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The lungs-only experiment (see PREREGISTRATION.md). Run after run_all.sh.
+# The lungs-only experiment (see docs/PREREGISTRATION.md). Run after run_all.sh.
 #   source .venv/bin/activate && pip install -r requirements-lungs.txt && bash run_lungs.sh
 set -euo pipefail
 cd "$(dirname "$0")"

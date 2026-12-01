@@ -49,7 +49,7 @@ training randomness or label error.
 
 ## 3. External validation
 
-![ROC curves](results/figures/roc_internal_vs_external.png)
+![ROC curves](../results/figures/roc_internal_vs_external.png)
 
 | | Single, internal | Single, external | Ensemble, internal | Ensemble, external |
 |---|---|---|---|---|
@@ -64,7 +64,7 @@ External minus internal for the single model: AUC −0.308 (−0.357 to −0.262
 The ensemble raised external AUC a little but, at its own threshold, caught *fewer* external cases
 than the single model. A better ranking does not guarantee a better operating point.
 
-![Score distributions](results/figures/score_distributions.png)
+![Score distributions](../results/figures/score_distributions.png)
 
 **Moving the threshold is not enough.** Using external labels after the fact, reaching 0.95
 sensitivity would need a threshold where specificity is 0.236 (single) or 0.260 (ensemble). The
@@ -81,7 +81,7 @@ than to pneumonia. The smaller group is small, so treat the size of the gap with
 **Prevalence.** At 50% prevalence external precision is 0.643. At 5% the same sensitivity and
 specificity give 0.086, and at the NIH-wide 1.2% they give 0.021.
 
-![Confident mistakes](results/figures/external_failures.png)
+![Confident mistakes](../results/figures/external_failures.png)
 
 The most confident false alarms are films that look heavily abnormal to a non-radiologist, despite
 carrying "no finding". The confident misses look nearly clear. Both fit with label noise in
@@ -90,7 +90,7 @@ apart needs a radiologist, which this project did not have.
 
 ## 4. Calibration
 
-![Reliability](results/figures/reliability.png)
+![Reliability](../results/figures/reliability.png)
 
 | Model | Temperature | Internal ECE before → after | External ECE before → after |
 |---|---|---|---|
@@ -105,7 +105,7 @@ abroad.
 
 ## 5. Uncertainty
 
-![Uncertainty](results/figures/uncertainty_groups.png)
+![Uncertainty](../results/figures/uncertainty_groups.png)
 
 | Score (ensemble) | Mean internal | Mean external | Error detection internal | Error detection external |
 |---|---|---|---|---|
@@ -118,7 +118,7 @@ it ranks errors only a little better than chance. MC dropout behaved similarly (
 
 ## 6. Referral to a radiologist
 
-![Selective prediction](results/figures/selective_prediction.png)
+![Selective prediction](../results/figures/selective_prediction.png)
 
 **A rule set in advance** (refer anything more uncertain than the top 10% of internal validation):
 
@@ -150,7 +150,7 @@ referrals to reach the target away. Choosing the score on internal data would ha
 
 ## 7. Detecting the new site
 
-![Shift detectors](results/figures/shift_detection.png)
+![Shift detectors](../results/figures/shift_detection.png)
 
 | Detector | AUROC | Internal flagged | External flagged | AUROC, batches of 20 |
 |---|---|---|---|---|
@@ -176,7 +176,7 @@ right message and also means it saves little work. This combination was measured
 
 ## 8. Adaptation
 
-![Adaptation](results/figures/adaptation.png)
+![Adaptation](../results/figures/adaptation.png)
 
 | Method | Labels | External AUC | Sensitivity | Specificity | ECE | Runs reaching 0.95 |
 |---|---|---|---|---|---|---|
@@ -251,12 +251,12 @@ and cutoffs were refitted on cropped internal validation.
 | Internal test | 52 of 624 (8.3%) | 0.4% | 13.1% |
 | External test | 13 of 484 (2.7%) | 1.7% | 3.7% |
 
-![Masks on training images](results/figures/lung_masks_internal_train.png)
+![Masks on training images](../results/figures/lung_masks_internal_train.png)
 
 On 40 random images per set, reviewed by eye by a non-radiologist (an impression, not a
 measurement), about a quarter of the paediatric masks looked clearly incomplete or broken up, many
 of which passed the automatic rule. Only a few external ones did. Review figures for all four sets
-are in `results/figures/lung_masks_*.png`. The segmenter does worse on exactly the images where
+are in `results/figures/lung_masks_*.png` ([train](../results/figures/lung_masks_internal_train.png), [validation](../results/figures/lung_masks_internal_val.png), [internal test](../results/figures/lung_masks_internal_test.png), [external test](../results/figures/lung_masks_external_test.png)). The segmenter does worse on exactly the images where
 the lungs are opaque.
 
 **Primary result: inconclusive.** External ensemble AUC went from 0.704 to 0.712, difference
@@ -264,7 +264,7 @@ the lungs are opaque.
 
 **Secondary results** (many comparisons, none decides anything):
 
-![Lungs-only against original](results/figures/lung_comparison.png)
+![Lungs-only against original](../results/figures/lung_comparison.png)
 
 * All five seeds had slightly higher external AUC (by 0.001 to 0.013).
 * The operating point moved. External ensemble sensitivity fell from 0.698 to 0.607 (73 to 95
@@ -321,12 +321,12 @@ test. Training images without pneumonia kept 55.7%, with pneumonia 52.9%.
 
 Failed masks and the template that replaced them:
 
-![Failed masks](results/figures/masked_failures.png)
+![Failed masks](../results/figures/masked_failures.png)
 
 Masks that passed the automatic rule but, to a non-radiologist, have clearly lost lung (hand-picked,
 so this shows what can go wrong, not how often):
 
-![Poor masks that passed](results/figures/masked_poor_passed.png)
+![Poor masks that passed](../results/figures/masked_poor_passed.png)
 
 On external failures the template can sit over arms, background or a badly positioned film.
 
@@ -334,7 +334,7 @@ On external failures the template can sit over arms, background or a badly posit
 to +0.001). The interval only just includes zero, and all five seeds scored lower than their
 original counterparts. That leans towards harm without establishing it.
 
-![Original, cropped and masked](results/figures/masked_comparison.png)
+![Original, cropped and masked](../results/figures/masked_comparison.png)
 
 **Greying.** Ensemble specificity, each model at its own threshold:
 
@@ -370,6 +370,23 @@ masked models had lower external AUC (-0.025, -0.045 to -0.007), a secondary com
 **Conclusion.** Removing everything outside the lungs did not improve external performance, and did
 not make the models robust to hidden image regions. This pipeline cannot say whether better masks
 would, because the masks are weakest on diseased paediatric lungs.
+
+## 8e. Where does the model look? (exploratory)
+
+Added after every other result had been seen. Share of the ensemble's Grad-CAM map outside the
+lungs (mask widened by 5 pixels; only images whose mask passed). The flag cutoff, 73% outside, is
+the 95th percentile of internal validation.
+
+| Set | Scored | Median attention outside lungs | Median image area outside lungs | Flagged | Wrong when flagged / not |
+|---|---|---|---|---|---|
+| Internal test | 472 of 624 | 45.7% | 41.5% | 8.7% | 4.9% / 4.4% |
+| External test | 455 of 484 | 61.4% | 54.4% | 20.9% | 32.6% / 36.1% |
+
+Attention falls outside the lungs about as much as the area there would predict, so it is not
+concentrated on lung. It was flagged more often at the new source, but flagged images were not
+wrong much more or less often. Grad-CAM here has only 4 x 4 cells, so this is a crude measure.
+Images with no positive pneumonia evidence cannot be scored.
+[Numbers](../results/attention.md).
 
 ## 9. What this means for deploying clinical AI in India
 
@@ -408,5 +425,27 @@ Next: a radiologist review of confident errors; a model trained only on external
 reference; a second external source, ideally Indian; 224 px; referral scores centred on the actual
 threshold, chosen on fresh data; testing against TB and other mimics.
 
-All figures and tables come from `results/`; see [results/tables.md](results/tables.md) and
-[results/lungs/tables.md](results/lungs/tables.md), [results/masked/tables.md](results/masked/tables.md).
+All figures and tables come from `results/`; see [results/tables.md](../results/tables.md) and
+[results/lungs/tables.md](../results/lungs/tables.md), [results/masked/tables.md](../results/masked/tables.md).
+
+## References
+
+* Yang, J. et al. (2023). MedMNIST v2. *Scientific Data*, 10.
+* Kermany, D. S. et al. (2018). Identifying medical diagnoses and treatable diseases by
+  image-based deep learning. *Cell*, 172(5).
+* Wang, X. et al. (2017). ChestX-ray8: hospital-scale chest X-ray database and benchmarks. *CVPR*.
+* Zech, J. R. et al. (2018). Variable generalization performance of a deep learning model to detect
+  pneumonia in chest radiographs. *PLOS Medicine*, 15(11).
+* Guo, C. et al. (2017). On calibration of modern neural networks. *ICML*.
+* Lakshminarayanan, B. et al. (2017). Simple and scalable predictive uncertainty estimation using
+  deep ensembles. *NeurIPS*.
+* Gal, Y. and Ghahramani, Z. (2016). Dropout as a Bayesian approximation. *ICML*.
+* Lee, K. et al. (2018). A simple unified framework for detecting out-of-distribution samples.
+  *NeurIPS*.
+* Hendrycks, D. and Gimpel, K. (2017). A baseline for detecting misclassified and
+  out-of-distribution examples. *ICLR*.
+* Liu, W. et al. (2020). Energy-based out-of-distribution detection. *NeurIPS*.
+* Li, Y. et al. (2016). Revisiting batch normalization for practical domain adaptation.
+  *arXiv:1603.04779*.
+
+Data: MedMNIST v2 (PneumoniaMNIST and ChestMNIST), CC BY 4.0.

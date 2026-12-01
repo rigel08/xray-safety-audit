@@ -1,8 +1,0 @@
-# Gradio itself is installed by Spaces from sdk_version in README.md.
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.15.0+cpu
-torchvision==0.29.2+cpu
-numpy==2.4.6
-scipy==1.17.1
-scikit-learn==1.9.1
-pillow

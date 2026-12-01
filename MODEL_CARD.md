@@ -13,7 +13,7 @@
 | Threshold | Flag if probability ≥ 0.834 (0.95 sensitivity on internal validation) |
 | Calibration | Temperature 0.87, fitted on internal validation |
 | Referral | Entropy above 0.209, **or** shift score above the 95th percentile of internal validation |
-| Built | November 2026, for learning and portfolio use |
+| Built | November 2026, as a research demonstration |
 
 ## Intended use
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The lung-masked experiment (see PREREGISTRATION_MASKED.md). Run after run_lungs.sh.
+# The lung-masked experiment (see docs/PREREGISTRATION_MASKED.md). Run after run_lungs.sh.
 set -euo pipefail
 cd "$(dirname "$0")"
 

@@ -2,7 +2,7 @@
 
     python -m src.summary
 
-The tables in README, REPORT and MODEL_CARD are copied from this file, so no number is retyped
+The tables in the report and model card are copied from this file, so no number is retyped
 from a terminal.
 """
 import json

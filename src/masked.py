@@ -2,7 +2,7 @@
 
     python -m src.masked     # -> data/masked/*.npz, results/masked/masks.json, figures
 
-No segmentation model is run and nothing is downloaded. Rules: PREREGISTRATION_MASKED.md.
+No segmentation model is run and nothing is downloaded. Rules: docs/PREREGISTRATION_MASKED.md.
 """
 import json
 

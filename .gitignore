@@ -1,3 +1,4 @@
+# Environment, data and model weights
 .venv/
 data/
 checkpoints/
@@ -6,8 +7,17 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 results/predictions/features_*.npz
-space/model.pt
-space/src/
 
-# Resume text stays on this machine.
+# Local only: study notes, run logs, undeployed packaging
+LEARN.md
+INTERVIEW.md
+OUTREACH.md
 RESUME.md
+exercises/
+results/*log.txt
+results/figures/shift_scores.png
+results/space_check.json
+space/
+src/build_space.py
+Dockerfile
+.dockerignore
