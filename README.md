@@ -12,6 +12,8 @@ rule, moves it to a second source and tests each reason someone might give for s
 
 ![Same model, same threshold, new hospital](results/figures/site_comparison.png)
 
+![Demo: an outside-hospital X-ray raises the audit flags; a training-hospital X-ray does not](assets/demo.gif)
+
 ## Results
 
 ResNet18 (single model and 5-model ensemble). Trained on children's X-rays from Guangzhou
