@@ -1,5 +1,7 @@
 # SecondSite: a chest X-ray safety audit
 
+[![tests](https://github.com/rigel08/xray-safety-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/rigel08/xray-safety-audit/actions/workflows/tests.yml)
+
 **This pneumonia model scored 0.99 AUC at its own hospital and 0.68 on X-rays from elsewhere, and
 its safety checks only partly noticed.**
 
